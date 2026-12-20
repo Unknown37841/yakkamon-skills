@@ -401,4 +401,44 @@ function openHit({kind,id}){
  go(kind)
 }
 $('modes').addEventListener('click',resetAll)
+</script><style>
+#ykAccount{position:absolute;top:12px;left:14px;z-index:3;background:#fffdf6;border:2px solid #142337;color:#142337;max-width:180px;font:bold 13px Tahoma,Arial,sans-serif;padding:6px 13px;box-shadow:0 3px #142337;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ykAccount:hover{background:#ffdc53}
+#ykNotice{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#123c50;color:white;padding:12px 16px;width:max-content;max-width:90%;border-radius:15px;z-index:2147483600;font:14px/1.8 Tahoma,Arial,sans-serif}
+@media(max-width:840px){header{height:181px}header h1{padding-top:49px}#ykAccount{top:6px;left:10px;min-height:34px;font-size:12px}}
+body{padding-bottom:90px}html{scroll-padding-bottom:95px}
+body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
+</style>
+<script>
+(()=>{
+ const btn=document.createElement('button'),notice=document.createElement('div')
+ btn.type='button';btn.id='ykAccount';btn.textContent='ورود با گوگل'
+ document.querySelector('header').append(btn)
+ notice.id='ykNotice';notice.hidden=true;notice.setAttribute('role','status');document.body.append(notice)
+ let timer,api,failed=false
+ function notify(t){clearTimeout(timer);notice.textContent=t;notice.hidden=false;timer=setTimeout(()=>notice.hidden=true,5500)}
+ function login(reason){
+ if(!api?.getConfig())return notify(failed?'اتصال به دستیار برقرار نشد. بقیهٔ سایت بدون ورود کار می‌کنه.':'دستیار هنوز وصل نشده. کمی بعد دوباره امتحان کن.')
+ if(!api.getConfig().googleClientId)return notify('ورود گوگل هنوز فعال نشده. برای سؤال متنی می‌تونی مهمان بمونی.')
+ api.openLoginModal(reason||'برای امکانات پیشرفته وارد شو. گفت‌وگوهای مهمان به حسابت منتقل می‌شن.')
+ }
+ function sync(user){
+ btn.textContent=user?((user.name||'حساب گوگل').slice(0,16)+' · خروج'):'ورود با گوگل'
+ btn.title=user?'خروج از حساب':'ورود اختیاری برای امکانات پیشرفتهٔ چت'
+ btn.onclick=()=>user?api.logout():login()
+ }
+ sync(null)
+ const script=document.createElement('script')
+ script.src='https://ai.pirooz.kdns.fr/widget.js?v=1.0.0'
+ script.dataset.apiBase='https://ai.pirooz.kdns.fr'
+ script.onerror=()=>{failed=true}
+ script.onload=()=>{
+ api=window.YakkamonAI
+ if(!api){failed=true;return}
+ api.onAuthChange(({user})=>sync(user))
+ api.onLoginRequired(({reason})=>login(reason))
+ sync(api.getUser())
+ }
+ document.body.append(script)
+})()
 </script></html>
