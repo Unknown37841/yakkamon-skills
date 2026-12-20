@@ -409,6 +409,13 @@ $('modes').addEventListener('click',resetAll)
 body{padding-bottom:90px}html{scroll-padding-bottom:95px}
 body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
 </style>
+<dialog id="ykExit" dir="rtl" aria-labelledby="ykExitTitle" style="width:min(92vw,360px);padding:20px">
+ <h2 id="ykExitTitle" style="margin:0 0 16px;font-size:18px">می‌خوای از حساب یاکامون خارج بشی؟</h2>
+ <div style="display:flex;gap:12px">
+  <button type="button" id="ykStay" autofocus style="flex:1;background:#ffdc53">انصراف</button>
+  <button type="button" id="ykLeave" style="flex:1;background:#a32734;color:white">خروج از حساب</button>
+ </div>
+</dialog>
 <script>
 (()=>{
  const btn=document.createElement('button'),notice=document.createElement('div')
@@ -416,6 +423,28 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
  document.querySelector('header').append(btn)
  notice.id='ykNotice';notice.hidden=true;notice.setAttribute('role','status');document.body.append(notice)
  let timer,api,failed=false
+ const exit=document.getElementById('ykExit')
+ let pending=false
+ function confirmExit(){
+ if(!pending&&!exit.open&&api?.getUser())exit.showModal()
+ }
+ document.getElementById('ykStay').onclick=()=>exit.close()
+ exit.onclick=e=>{if(e.target===exit)exit.close()}
+ document.getElementById('ykLeave').onclick=async()=>{
+ if(!exit.open||pending)return
+ pending=true
+ exit.close()
+ try{await api.logout()}catch{notify('خروج انجام نشد. دوباره امتحان کن.')}finally{pending=false}
+ }
+ // The widget binds logout directly inside its shadow root.
+ document.addEventListener('click',e=>{
+ const path=e.composedPath()
+ if(path.some(x=>x.id==='yakkamon-ai-widget-host')&&path.some(x=>x.dataset?.act==='logout')){
+ e.preventDefault()
+ e.stopImmediatePropagation()
+ confirmExit()
+ }
+ },true)
  function notify(t){clearTimeout(timer);notice.textContent=t;notice.hidden=false;timer=setTimeout(()=>notice.hidden=true,5500)}
  function login(reason){
  if(!api?.getConfig())return notify(failed?'اتصال به دستیار برقرار نشد. بقیهٔ سایت بدون ورود کار می‌کنه.':'دستیار هنوز وصل نشده. کمی بعد دوباره امتحان کن.')
@@ -423,9 +452,10 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
  api.openLoginModal(reason||'برای امکانات پیشرفته وارد شو. گفت‌وگوهای مهمان به حسابت منتقل می‌شن.')
  }
  function sync(user){
+ if(exit.open)exit.close()
  btn.textContent=user?((user.name||'حساب گوگل').slice(0,16)+' · خروج'):'ورود با گوگل'
  btn.title=user?'خروج از حساب':'ورود اختیاری برای امکانات پیشرفتهٔ چت'
- btn.onclick=()=>user?api.logout():login()
+ btn.onclick=()=>user?confirmExit():login()
  }
  sync(null)
  const script=document.createElement('script')
