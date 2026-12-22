@@ -665,9 +665,30 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
  document.body.append(script)
 })()
 </script><style>
-#ykInstallBtn{position:absolute;top:12px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:#ffdc53;border:2px solid #142337;color:#142337;font:bold 13px Tahoma,Arial,sans-serif;padding:6px 13px;min-height:38px;border-radius:24px;box-shadow:0 3px #142337;cursor:pointer;white-space:nowrap}
+#ykHdrActions{position:absolute;top:12px;right:14px;z-index:3;display:flex;align-items:center;gap:6px}
+#ykInstallBtn{display:inline-flex;align-items:center;gap:6px;background:#ffdc53;border:2px solid #142337;color:#142337;font:bold 13px Tahoma,Arial,sans-serif;padding:6px 13px;min-height:38px;border-radius:24px;box-shadow:0 3px #142337;cursor:pointer;white-space:nowrap}
 #ykInstallBtn:hover{background:#ffe680}
 #ykInstallBtn svg{width:16px;height:16px;flex:none;position:static}
+#ykDonateBtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#ffeaf0;border:2px solid #142337;color:#9b1c3c;font:bold 13px Tahoma,Arial,sans-serif;padding:6px 12px;min-height:38px;min-width:38px;border-radius:24px;box-shadow:0 3px #142337;cursor:pointer;white-space:nowrap}
+#ykDonateBtn:hover{background:#ffd2de}
+#ykDonateBtn svg{width:17px;height:17px;flex:none;position:static;display:block}
+#ykDonateDlg{width:min(92vw,410px);padding:0;border:4px solid #142337;border-radius:20px;background:#fffdf6;color:#18323c;box-shadow:0 8px 0 #142337,0 20px 50px rgba(0,0,0,.45);overflow:hidden}
+#ykDonateDlg .dnHead{background:linear-gradient(135deg,#ff6b8b,#e03e66);border-bottom:3px solid #142337;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff}
+#ykDonateDlg .dnHead strong{font-size:15px;display:inline-flex;align-items:center;gap:7px;text-shadow:0 1px 0 #142337}
+#ykDonateDlg .dnHead button{background:#fff;color:#142337;border:2px solid #142337;border-radius:10px;padding:3px 10px;min-height:30px;font-size:13px;box-shadow:0 2px 0 #142337}
+#ykDonateDlg .dnBody{padding:14px 16px 16px;background:#fffdf6;font-size:14px;line-height:1.85}
+#ykDonateDlg .dnText{margin:0 0 10px;font:14px/1.85 Tahoma,Arial,sans-serif;color:#1e3a46}
+#ykDonateDlg .dnNets{background:#fff0f4;border:1.5px solid #e06b88;color:#8a1c3b;border-radius:12px;padding:7px 10px;font-size:12.5px;font-weight:bold;text-align:center;margin-bottom:10px}
+#ykDonateDlg .dnWalletBox{background:#f3f8fa;border:2px solid #142337;border-radius:13px;padding:10px;text-align:center}
+#ykDonateDlg .dnAddr{font:700 12.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#0f2938;word-break:break-all;background:#fff;border:1.5px dashed #8cb0bd;border-radius:9px;padding:7px 9px;direction:ltr;user-select:all}
+#ykDonateDlg .dnCopy{width:100%;margin-top:8px;background:#ffdc53;color:#142337;border:2px solid #142337;border-radius:11px;padding:7px 12px;min-height:38px;box-shadow:0 2px 0 #142337;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#ykDonateDlg .dnCopy.ok{background:#bbf0d4;color:#0f5132}
+#ykDonateDlg .dnEmpty{background:#fff7d6;border:1.5px dashed #d69e2e;color:#6e4b08;border-radius:11px;padding:9px 11px;font-size:13px;text-align:center}
+#ykDonateDlg .dnNote{font-size:12px;color:#4f6878;margin-top:7px;text-align:center;line-height:1.7}
+#ykDonateDlg .dnSep{border:0;border-top:1.5px dashed #cbd8dd;margin:13px 0}
+#ykDonateDlg .dnContact{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;background:#229ED9;color:#fff;text-decoration:none;font-weight:bold;font-size:14px;padding:9px 12px;min-height:42px;border-radius:13px;border:2px solid #142337;box-shadow:0 3px #142337}
+#ykDonateDlg .dnContact:hover{filter:brightness(1.06)}
+#ykDonateDlg .dnClose{width:100%;margin-top:10px;background:#edf2f4;color:#142337;border:2px solid #142337;border-radius:11px;padding:6px 10px;min-height:36px;box-shadow:0 2px 0 #142337;font-size:13px}
 #ykInstallGuide{width:min(92vw,390px);padding:0;border:4px solid #142337;border-radius:20px;background:#fffdf6;color:#18323c;box-shadow:0 8px 0 #142337,0 20px 50px rgba(0,0,0,.45);overflow:hidden}
 #ykInstallGuide .igHead{background:linear-gradient(135deg,#42bfde,#28a9cc);border-bottom:3px solid #142337;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff}
 #ykInstallGuide .igHead strong{font-size:15px;text-shadow:0 1px 0 #142337}
@@ -677,8 +698,24 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
 #ykInstallGuide .igTop img{width:52px;height:52px;border-radius:13px;border:2px solid #142337;flex:none}
 #ykInstallGuide .igStep{background:#eaf8fc;border:1.5px solid #2b8fae;border-radius:12px;padding:8px 11px;margin-top:8px;font-size:13px}
 #ykInstallGuide .igClose{width:100%;margin-top:12px;background:#ffdc53;color:#142337;border:2px solid #142337;border-radius:12px;padding:7px 10px;min-height:38px;box-shadow:0 2px 0 #142337;font-size:14px}
-@media(max-width:840px){#ykInstallBtn{top:6px;right:10px;min-height:34px;font-size:12px;padding:4px 11px}}
+@media(max-width:840px){#ykHdrActions{top:6px;right:10px;gap:5px}#ykInstallBtn{min-height:34px;font-size:12px;padding:4px 10px}#ykDonateBtn{min-height:34px;min-width:36px;padding:4px 9px}#ykDonateBtn .dnLbl{display:none}}
 </style>
+<dialog id="ykDonateDlg" dir="rtl" aria-labelledby="ykDnTitle">
+ <div class="dnHead"><strong id="ykDnTitle"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>حمایت از سایت و ارتباط با سازنده</span></strong><button type="button" id="ykDnX" aria-label="بستن">✕</button></div>
+ <div class="dnBody">
+  <p class="dnText" id="ykDnText">اگر این راهنما و دستیار هوشمند برات مفید بوده، می‌تونی با هر مبلغ دلخواه از نگهداری سرور و آپدیت روزانه حمایت کنی.</p>
+  <div class="dnNets" id="ykDnNets">USDT • USDC • $FLOWER (شبکه‌های EVM مثل Base و Ronin)</div>
+  <div id="ykDnWalletBox" class="dnWalletBox" hidden>
+   <div class="dnAddr" id="ykDnAddr"></div>
+   <button type="button" class="dnCopy" id="ykDnCopy">کپی آدرس ولت</button>
+  </div>
+  <div id="ykDnEmpty" class="dnEmpty">آدرس ولت هنوز در پنل مدیریت ثبت نشده است.</div>
+  <div class="dnNote" id="ykDnNote" hidden>آدرس بالا از نوع EVM (مثل MetaMask) است؛ قبل از ارسال، شبکه درست (مثل Base یا Ronin) را بررسی کنید.</div>
+  <hr class="dnSep">
+  <a id="ykDnContact" class="dnContact" href="https://t.me/MuhammadOwrak" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg><span id="ykDnContactLbl">ارتباط با سازنده در تلگرام</span></a>
+  <button type="button" class="dnClose" id="ykDnOk">بستن</button>
+ </div>
+</dialog>
 <dialog id="ykInstallGuide" dir="rtl" aria-labelledby="ykIgTitle">
  <div class="igHead"><strong id="ykIgTitle">نصب اپلیکیشن راهنمای یاکامون</strong><button type="button" id="ykIgX" aria-label="بستن">✕</button></div>
  <div class="igBody">
@@ -689,19 +726,79 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
 </dialog>
 <script>
 (()=>{
+ const API_BASE='https://ai.pirooz.kdns.fr'
  const isStandalone=window.matchMedia?.('(display-mode: standalone)').matches||window.navigator.standalone===true
- const ping=(ev)=>{try{fetch('https://ai.pirooz.kdns.fr/api/widget/ping',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify(ev?{event:ev}:{path:location.pathname||'/',isPwa:isStandalone,referrer:document.referrer||''})}).catch(()=>{})}catch{}}
+ const ping=(ev)=>{try{fetch(API_BASE+'/api/widget/ping',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify(ev?{event:ev}:{path:location.pathname||'/',isPwa:isStandalone,referrer:document.referrer||''})}).catch(()=>{})}catch{}}
  ping(null)
  if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})})
  }
- if(isStandalone)return
  const hdr=document.querySelector('header')
  if(!hdr)return
+ const actions=document.createElement('div')
+ actions.id='ykHdrActions'
+ hdr.append(actions)
+
+ // Donate & creator contact button + live config from /admin
+ const dnBtn=document.createElement('button')
+ dnBtn.type='button';dnBtn.id='ykDonateBtn';dnBtn.setAttribute('aria-label','حمایت مالی و ارتباط با سازنده');dnBtn.title='حمایت و ارتباط با سازنده'
+ dnBtn.innerHTML='<svg viewBox="0 0 24 24" fill="#e03e66" stroke="#9b1c3c" stroke-width="1.6" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="dnLbl">حمایت</span>'
+ actions.append(dnBtn)
+ const dnDlg=document.getElementById('ykDonateDlg')
+ const dnTitleSpan=dnDlg.querySelector('#ykDnTitle span')
+ const dnText=document.getElementById('ykDnText')
+ const dnNets=document.getElementById('ykDnNets')
+ const dnWalletBox=document.getElementById('ykDnWalletBox')
+ const dnAddr=document.getElementById('ykDnAddr')
+ const dnCopy=document.getElementById('ykDnCopy')
+ const dnEmpty=document.getElementById('ykDnEmpty')
+ const dnNote=document.getElementById('ykDnNote')
+ const dnContact=document.getElementById('ykDnContact')
+ const dnContactLbl=document.getElementById('ykDnContactLbl')
+ let currentWallet='',copyTimer=null
+ const applyDonate=d=>{
+  if(!d||typeof d!=='object')return
+  dnBtn.hidden=d.enabled===false
+  if(typeof d.title==='string'&&d.title.trim())dnTitleSpan.textContent=d.title.trim()
+  if(typeof d.text==='string'&&d.text.trim())dnText.textContent=d.text.trim()
+  if(typeof d.networks==='string'&&d.networks.trim()){dnNets.textContent=d.networks.trim();dnNets.hidden=false}else if(d.networks===''){dnNets.hidden=true}
+  const w=typeof d.wallet==='string'?d.wallet.trim():''
+  if(/^0x[a-fA-F0-9]{40}$/.test(w)){
+   currentWallet=w;dnAddr.textContent=w;dnWalletBox.hidden=false;dnEmpty.hidden=true;dnNote.hidden=false
+  }else{
+   currentWallet='';dnAddr.textContent='';dnWalletBox.hidden=true;dnEmpty.hidden=false;dnNote.hidden=true
+  }
+  const url=typeof d.contactUrl==='string'?d.contactUrl.trim():''
+  if(/^https?:\/\//i.test(url)){dnContact.href=url;dnContact.hidden=false}
+  else if(url===''){dnContact.hidden=true}
+  if(typeof d.contactLabel==='string'&&d.contactLabel.trim())dnContactLbl.textContent=d.contactLabel.trim()
+ }
+ const loadDonate=()=>fetch(API_BASE+'/api/widget/config',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const d=j&&((j.config&&j.config.donate)||j.donate);if(d)applyDonate(d)}).catch(()=>{})
+ loadDonate()
+ document.getElementById('ykDnX').onclick=()=>dnDlg.close()
+ document.getElementById('ykDnOk').onclick=()=>dnDlg.close()
+ dnDlg.onclick=e=>{if(e.target===dnDlg)dnDlg.close()}
+ dnBtn.onclick=()=>{loadDonate();dnCopy.classList.remove('ok');dnCopy.textContent='کپی آدرس ولت';dnDlg.showModal()}
+ dnCopy.onclick=async()=>{
+  if(!currentWallet)return
+  let copied=false
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(currentWallet);copied=true}}catch{}
+  if(!copied){
+   try{const ta=document.createElement('textarea');ta.value=currentWallet;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;pointer-events:none';document.body.append(ta);ta.select();copied=document.execCommand('copy');ta.remove()}catch{}
+  }
+  if(copied){
+   dnCopy.classList.add('ok');dnCopy.textContent='کپی شد!'
+   clearTimeout(copyTimer);copyTimer=setTimeout(()=>{dnCopy.classList.remove('ok');dnCopy.textContent='کپی آدرس ولت'},2200)
+  }else{
+   dnCopy.textContent='آدرس را دستی انتخاب و کپی کن'
+  }
+ }
+
+ if(isStandalone)return
  const btn=document.createElement('button')
  btn.type='button';btn.id='ykInstallBtn';btn.setAttribute('aria-label','نصب اپلیکیشن راهنمای یاکامون')
  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>نصب اپ</span>'
- hdr.append(btn)
+ actions.append(btn)
  const dlg=document.getElementById('ykInstallGuide')
  const igText=document.getElementById('ykIgText')
  document.getElementById('ykIgX').onclick=()=>dlg.close()
