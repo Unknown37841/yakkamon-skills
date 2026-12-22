@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#153948"><title>راهنمای یاکامون و ابزارهای بازی | Yakkamon Skills</title>
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#153948"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Yakkamon"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><title>راهنمای یاکامون و ابزارهای بازی | Yakkamon Skills</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#18323c;background:#123746;font:15px Tahoma,Arial,sans-serif;min-height:100vh}body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#ffffff09 1.5px,transparent 2px) 0 0/19px 19px,linear-gradient(#164958,#102a3a)}
 header{height:166px;background:linear-gradient(#5bc9e6,#b6f1e8);position:relative;text-align:center;overflow:hidden;border-bottom:5px solid #142738}
@@ -664,4 +664,66 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
  }
  document.body.append(script)
 })()
-</script></html>
+</script><style>
+#ykInstallBtn{position:absolute;top:12px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:#ffdc53;border:2px solid #142337;color:#142337;font:bold 13px Tahoma,Arial,sans-serif;padding:6px 13px;min-height:38px;border-radius:24px;box-shadow:0 3px #142337;cursor:pointer;white-space:nowrap}
+#ykInstallBtn:hover{background:#ffe680}
+#ykInstallBtn svg{width:16px;height:16px;flex:none;position:static}
+#ykInstallGuide{width:min(92vw,390px);padding:0;border:4px solid #142337;border-radius:20px;background:#fffdf6;color:#18323c;box-shadow:0 8px 0 #142337,0 20px 50px rgba(0,0,0,.45);overflow:hidden}
+#ykInstallGuide .igHead{background:linear-gradient(135deg,#42bfde,#28a9cc);border-bottom:3px solid #142337;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff}
+#ykInstallGuide .igHead strong{font-size:15px;text-shadow:0 1px 0 #142337}
+#ykInstallGuide .igHead button{background:#fff;color:#142337;border:2px solid #142337;border-radius:10px;padding:3px 10px;min-height:30px;font-size:13px;box-shadow:0 2px 0 #142337}
+#ykInstallGuide .igBody{padding:14px 16px 16px;background:#fffdf6;font-size:14px;line-height:1.9}
+#ykInstallGuide .igTop{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+#ykInstallGuide .igTop img{width:52px;height:52px;border-radius:13px;border:2px solid #142337;flex:none}
+#ykInstallGuide .igStep{background:#eaf8fc;border:1.5px solid #2b8fae;border-radius:12px;padding:8px 11px;margin-top:8px;font-size:13px}
+#ykInstallGuide .igClose{width:100%;margin-top:12px;background:#ffdc53;color:#142337;border:2px solid #142337;border-radius:12px;padding:7px 10px;min-height:38px;box-shadow:0 2px 0 #142337;font-size:14px}
+@media(max-width:840px){#ykInstallBtn{top:6px;right:10px;min-height:34px;font-size:12px;padding:4px 11px}}
+</style>
+<dialog id="ykInstallGuide" dir="rtl" aria-labelledby="ykIgTitle">
+ <div class="igHead"><strong id="ykIgTitle">نصب اپلیکیشن راهنمای یاکامون</strong><button type="button" id="ykIgX" aria-label="بستن">✕</button></div>
+ <div class="igBody">
+  <div class="igTop"><img src="icons/icon-192.png" alt="Yakkamon Skills"><div><strong>روی صفحه اصلی گوشی یا دسکتاپ</strong><div style="font-size:12px;color:#476478">سریع‌تر باز می‌شه، تمام‌صفحه است و بدون نیاز به تایپ آدرس همیشه دم دستته.</div></div></div>
+  <div id="ykIgText"></div>
+  <button type="button" class="igClose" id="ykIgOk">متوجه شدم</button>
+ </div>
+</dialog>
+<script>
+(()=>{
+ const isStandalone=window.matchMedia?.('(display-mode: standalone)').matches||window.navigator.standalone===true
+ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})})
+ }
+ if(isStandalone)return
+ const hdr=document.querySelector('header')
+ if(!hdr)return
+ const btn=document.createElement('button')
+ btn.type='button';btn.id='ykInstallBtn';btn.setAttribute('aria-label','نصب اپلیکیشن راهنمای یاکامون')
+ btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>نصب اپ</span>'
+ hdr.append(btn)
+ const dlg=document.getElementById('ykInstallGuide')
+ const igText=document.getElementById('ykIgText')
+ document.getElementById('ykIgX').onclick=()=>dlg.close()
+ document.getElementById('ykIgOk').onclick=()=>dlg.close()
+ dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+ let deferredPrompt=null
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;btn.hidden=false})
+ window.addEventListener('appinstalled',()=>{deferredPrompt=null;btn.hidden=true;if(dlg.open)dlg.close()})
+ btn.onclick=async()=>{
+  if(deferredPrompt){
+   deferredPrompt.prompt()
+   try{const choice=await deferredPrompt.userChoice;if(choice?.outcome==='accepted')btn.hidden=true}catch{}
+   deferredPrompt=null
+   return
+  }
+  const ua=navigator.userAgent||''
+  const isIos=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+  if(isIos){
+   igText.innerHTML='<div class="igStep"><strong>مرحله 1:</strong> پایین مرورگر Safari روی دکمه <b>Share</b> (مربع با فلش رو به بالا) بزن.</div><div class="igStep"><strong>مرحله 2:</strong> گزینه <b>Add to Home Screen</b> و بعد <b>Add</b> را بزن تا آیکون کتابچه روی صفحه‌ات بیاد.</div>'
+  }else{
+   igText.innerHTML='<div class="igStep"><strong>مرحله 1:</strong> از منوی سه‌نقطه مرورگر (Chrome یا Edge) گزینه <b>Install app</b> یا <b>Add to Home screen</b> را انتخاب کن.</div><div class="igStep"><strong>مرحله 2:</strong> دکمه <b>Install</b> را بزن تا اپلیکیشن مستقل اضافه بشه.</div>'
+  }
+  dlg.showModal()
+ }
+})()
+</script>
+</body></html>
