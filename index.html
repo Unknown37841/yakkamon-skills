@@ -690,6 +690,8 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
 <script>
 (()=>{
  const isStandalone=window.matchMedia?.('(display-mode: standalone)').matches||window.navigator.standalone===true
+ const ping=(ev)=>{try{fetch('https://ai.pirooz.kdns.fr/api/widget/ping',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify(ev?{event:ev}:{path:location.pathname||'/',isPwa:isStandalone,referrer:document.referrer||''})}).catch(()=>{})}catch{}}
+ ping(null)
  if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})})
  }
@@ -707,8 +709,9 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
  dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
  let deferredPrompt=null
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;btn.hidden=false})
- window.addEventListener('appinstalled',()=>{deferredPrompt=null;btn.hidden=true;if(dlg.open)dlg.close()})
+ window.addEventListener('appinstalled',()=>{ping('app_installed');deferredPrompt=null;btn.hidden=true;if(dlg.open)dlg.close()})
  btn.onclick=async()=>{
+  ping('install_click')
   if(deferredPrompt){
    deferredPrompt.prompt()
    try{const choice=await deferredPrompt.userChoice;if(choice?.outcome==='accepted')btn.hidden=true}catch{}
