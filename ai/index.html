@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest?v=2">
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=1.0.0">
+  <link rel="stylesheet" href="styles.css?v=1.0.1">
 </head>
 <body>
   <div class="bg-stars" aria-hidden="true"></div>
@@ -77,7 +77,10 @@
           </div>
         </div>
         <div class="tb-right">
-          <span class="quota-chip" id="quotaChip">...</span>
+          <button type="button" class="tb-profile-btn" id="btnProfile" title="پروفایل و سهمیه امروز" aria-label="پروفایل و سهمیه امروز">
+            <span class="tb-prof-av" id="tbProfAv">?</span>
+            <span class="tb-prof-txt" id="tbProfTxt">ورود</span>
+          </button>
           <button type="button" class="tb-icon-btn" id="btnExport" title="خروجی گرفتن از چت" aria-label="خروجی گرفتن از چت">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
           </button>
@@ -86,6 +89,11 @@
           </button>
         </div>
       </header>
+
+      <div class="quota-strip" id="quotaStrip" role="status">
+        <span id="quotaText">در حال بررسی سهمیه امروز...</span>
+        <button type="button" class="qs-cta" id="quotaLoginBtn" hidden>ورود با گوگل</button>
+      </div>
 
       <div class="toast" id="toast" role="status" hidden></div>
 
@@ -103,14 +111,14 @@
           </div>
           <div class="previews" id="previews" hidden></div>
           <div class="input-bar">
-            <textarea class="chat-input" id="chatInput" rows="1" placeholder="سؤالت درباره یاکامون رو بنویس یا اسکرین‌شات پیست کن (Ctrl+V)..."></textarea>
+            <textarea class="chat-input" id="chatInput" rows="1" placeholder="سؤالت رو بنویس یا عکس بفرست..."></textarea>
             <button type="button" class="btn-send" id="btnSend">
               <span>ارسال</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="transform:scaleX(-1)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
             </button>
           </div>
           <div class="composer-hint">
-            <span id="hintImg">فقط تصویر مجاز است (تا 4 عکس هم‌زمان) • چت و ورود با سایت اصلی مشترک است</span>
+            <span id="hintImg">فقط تصویر (تا 4 عکس)</span>
             <span>Enter ارسال • Shift+Enter خط جدید</span>
           </div>
         </div>
@@ -136,6 +144,15 @@
     <button type="button" class="export-item" data-export="json"><span>🗂️ بکاپ ساختاریافته</span><small>.json</small></button>
     <button type="button" class="export-item" data-export="copy"><span>📋 کپی کل گفتگو</span><small>کلیپ‌بورد</small></button>
   </div>
+
+  <!-- Profile & Quota Dialog -->
+  <dialog class="app-dlg" id="profileDlg" dir="rtl">
+    <div class="dlg-head">
+      <strong>پروفایل و سهمیه امروز</strong>
+      <button type="button" id="btnCloseProfile" aria-label="بستن">✕</button>
+    </div>
+    <div class="dlg-body" id="profileBody"></div>
+  </dialog>
 
   <!-- Google Login Dialog -->
   <dialog class="app-dlg" id="loginDlg" dir="rtl">
@@ -191,6 +208,6 @@
     <img id="lightboxImg" src="" alt="پیش‌نمایش تصویر">
   </div>
 
-  <script src="app.js?v=1.0.1"></script>
+  <script src="app.js?v=1.0.2"></script>
 </body>
 </html>

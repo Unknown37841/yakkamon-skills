@@ -540,6 +540,58 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     }
   }
 
+  function getRemaining() {
+    const q = state.quota || {};
+    const msgRem = Math.max(0, (q.messagesLimit ?? (state.user ? 200 : 10)) - (q.messagesUsed || 0));
+    const imgRem = q.isLoggedIn ? Math.max(0, (q.imagesLimit ?? 30) - (q.imagesUsed || 0)) : 0;
+    const srchRem = q.isLoggedIn ? Math.max(0, (q.searchesLimit ?? 20) - (q.searchesUsed || 0)) : 0;
+    return { msgRem, imgRem, srchRem, msgLim: q.messagesLimit ?? (state.user ? 200 : 10), imgLim: q.imagesLimit ?? 30 };
+  }
+
+  function openProfileModal() {
+    const body = $('profileBody');
+    const rem = getRemaining();
+    if (state.user) {
+      const initial = (state.user.name || state.user.email || 'U').slice(0, 1).toUpperCase();
+      const pic = safeUrl(state.user.picture);
+      body.innerHTML = `
+        <div class="prof-head">
+          <div class="prof-av-lg">${pic ? `<img src="${escHtml(pic)}" alt="">` : escHtml(initial)}</div>
+          <div class="prof-meta">
+            <div class="prof-name">${escHtml(state.user.name || 'کاربر گوگل')}</div>
+            <div class="prof-mail">${escHtml(state.user.email || '')}</div>
+            <span class="prof-badge">حساب گوگل • مشترک با YakHub</span>
+          </div>
+        </div>
+        <div class="prof-quota-grid">
+          <div class="prof-stat"><strong>${rem.msgRem}</strong><span>پیام باقی‌مانده امروز</span></div>
+          <div class="prof-stat"><strong>${rem.imgRem}</strong><span>عکس باقی‌مانده امروز</span></div>
+        </div>
+        <button type="button" class="dlg-btn danger" id="profLogoutBtn">خروج از حساب</button>
+      `;
+      $('profLogoutBtn').onclick = () => { $('profileDlg').close(); logoutUser(); };
+    } else {
+      body.innerHTML = `
+        <div class="prof-head">
+          <div class="prof-av-lg" style="background:#cbd5e1;color:#142337">👤</div>
+          <div class="prof-meta">
+            <div class="prof-name">کاربر مهمان</div>
+            <div class="prof-mail">وارد حساب گوگل نشده‌اید</div>
+            <span class="prof-badge guest">محدودیت روزانه مهمان</span>
+          </div>
+        </div>
+        <div class="prof-quota-grid">
+          <div class="prof-stat"><strong>${rem.msgRem}</strong><span>پیام باقی‌مانده (از ${rem.msgLim})</span></div>
+          <div class="prof-stat"><strong>0</strong><span>ارسال عکس (نیاز به ورود)</span></div>
+        </div>
+        <div class="prof-guest-note">بدون ورود با گوگل، روزانه فقط <strong>${rem.msgLim} پیام متنی</strong> می‌تونی بفرستی و <strong>ارسال عکس فعال نیست</strong>. با یک بار ورود، هم روی YakHub و هم YakHub AI لاگین می‌شی!</div>
+        <button type="button" class="dlg-btn" id="profLoginBtn">ورود با گوگل</button>
+      `;
+      $('profLoginBtn').onclick = () => { $('profileDlg').close(); openLoginModal(); };
+    }
+    $('profileDlg').showModal();
+  }
+
   // Rendering
   function renderHeaderAndAccount() {
     const cfg = state.config || {};
@@ -547,11 +599,31 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     $('tbTitle').textContent = conv?.title || cfg.assistantName || 'دستیار هوشمند یاکامون';
     $('tbSub').textContent = cfg.assistantSubtitle || 'تحلیل اسکرین‌شات، منابع رسمی و تلگرام';
 
-    const q = state.quota;
-    if (q) {
-      $('quotaChip').textContent = q.isLoggedIn
-        ? `پیام: ${q.messagesUsed}/${q.messagesLimit} • عکس: ${q.imagesUsed}/${q.imagesLimit}`
-        : `مهمان: ${q.messagesUsed}/${q.messagesLimit} پیام`;
+    const rem = getRemaining();
+    const strip = $('quotaStrip');
+    const qText = $('quotaText');
+    const qBtn = $('quotaLoginBtn');
+    const profBtn = $('btnProfile');
+    const profAv = $('tbProfAv');
+    const profTxt = $('tbProfTxt');
+
+    if (state.user) {
+      const initial = (state.user.name || state.user.email || 'U').slice(0, 1).toUpperCase();
+      const pic = safeUrl(state.user.picture);
+      const shortName = String(state.user.name || state.user.email || 'حساب').split(/\s+/)[0].slice(0, 14);
+      strip.classList.add('signed');
+      qText.textContent = `باقی‌مانده امروز: ${rem.msgRem} پیام • ${rem.imgRem} عکس`;
+      qBtn.hidden = true;
+      profBtn.classList.add('signed');
+      profAv.innerHTML = pic ? `<img src="${escHtml(pic)}" alt="">` : escHtml(initial);
+      profTxt.textContent = shortName;
+    } else {
+      strip.classList.remove('signed');
+      qText.textContent = `مهمان: ${rem.msgRem} پیام باقی‌مانده • ارسال عکس با ورود گوگل`;
+      qBtn.hidden = false;
+      profBtn.classList.remove('signed');
+      profAv.textContent = '👤';
+      profTxt.textContent = 'ورود';
     }
 
     const f = cfg.features || {};
@@ -561,19 +633,22 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     $('btnPickImg').textContent = `🖼️ تصویر${imgLocked ? ' 🔒' : ''}`;
     $('btnPickImg').classList.toggle('locked', !!imgLocked);
     $('btnToggleWeb').hidden = f.webSearchEnabled === false;
-    $('btnToggleWeb').textContent = `🌐 جست‌وجوی وب${webLocked ? ' 🔒' : ''}`;
+    $('btnToggleWeb').textContent = `🌐 وب${webLocked ? ' 🔒' : ''}`;
     $('btnToggleWeb').classList.toggle('on', !!state.useWebSearch);
     $('btnToggleWeb').classList.toggle('locked', !!webLocked);
     $('btnToggleDeep').textContent = `🧩 تحلیل عمیق${deepLocked ? ' 🔒' : ''}`;
     $('btnToggleDeep').classList.toggle('on', !!state.deepReasoning);
     $('btnToggleDeep').classList.toggle('locked', !!deepLocked);
-    $('hintImg').textContent = `فقط تصویر مجاز است (تا ${f.maxImagesPerMessage || 4} عکس هم‌زمان) • چت و ورود با سایت اصلی مشترک است`;
+    $('chatInput').placeholder = state.user ? 'سؤالت رو بنویس یا عکس بفرست...' : 'سؤالت رو بنویس...';
+    $('hintImg').textContent = state.user
+      ? `فقط تصویر (تا ${f.maxImagesPerMessage || 4} عکس)`
+      : `مهمان: تا ${rem.msgLim} پیام • عکس نیاز به ورود`;
 
     const acc = $('sbAccount');
     if (state.user) {
       const initial = (state.user.name || state.user.email || 'U').slice(0, 1).toUpperCase();
       const pic = safeUrl(state.user.picture);
-      acc.innerHTML = `<div class="acc-user">
+      acc.innerHTML = `<div class="acc-user" style="cursor:pointer" id="sbAccOpen" title="مشاهده پروفایل و سهمیه">
         <div class="acc-avatar">${pic ? `<img src="${escHtml(pic)}" alt="">` : escHtml(initial)}</div>
         <div class="acc-info">
           <div class="acc-name">${escHtml(state.user.name || 'کاربر گوگل')}</div>
@@ -581,9 +656,10 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
         </div>
         <button type="button" class="acc-out" id="btnLogout">خروج</button>
       </div>`;
+      $('sbAccOpen').onclick = (e) => { if (e.target.closest('#btnLogout')) return; closeSidebar(); openProfileModal(); };
       $('btnLogout').onclick = logoutUser;
     } else {
-      acc.innerHTML = `<button type="button" class="acc-btn" id="btnLoginSb">ورود با گوگل (مشترک با سایت)</button>`;
+      acc.innerHTML = `<button type="button" class="acc-btn" id="btnLoginSb">ورود با گوگل (10 پیام مهمان)</button>`;
       $('btnLoginSb').onclick = () => openLoginModal();
     }
   }
@@ -1035,6 +1111,10 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     // Dialogs & Lightbox
     $('btnCloseLogin').onclick = () => $('loginDlg').close();
     $('loginDlg').onclick = (e) => { if (e.target === $('loginDlg')) $('loginDlg').close(); };
+    $('btnProfile').onclick = openProfileModal;
+    $('quotaLoginBtn').onclick = () => openLoginModal();
+    $('btnCloseProfile').onclick = () => $('profileDlg').close();
+    $('profileDlg').onclick = (e) => { if (e.target === $('profileDlg')) $('profileDlg').close(); };
     $('btnCloseInstall').onclick = () => $('installDlg').close();
     $('btnOkInstall').onclick = () => $('installDlg').close();
     $('installDlg').onclick = (e) => { if (e.target === $('installDlg')) $('installDlg').close(); };
