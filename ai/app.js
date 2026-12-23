@@ -511,7 +511,7 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     const elapsed = ((Date.now() - state.progressStartedAt) / 1000).toFixed(1);
     return `
       <div class="msg-row assistant" id="liveProgressRow">
-        <div class="msg-avatar"><img src="icons/icon-192.png" alt="YakHub AI"></div>
+        <div class="msg-avatar"><img src="icons/icon-192.png?v=2" alt="YakHub AI"></div>
         <div class="progress-card">
           <div class="prog-head">
             <div class="prog-active">
@@ -661,7 +661,7 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
       inner.innerHTML = `
         <section class="hero">
           <div class="hero-emblem">
-            <img src="icons/icon-192.png" alt="YakHub AI">
+            <img src="icons/icon-192.png?v=2" alt="YakHub AI">
             <span class="hero-spark s1" aria-hidden="true">✦</span>
             <span class="hero-spark s2" aria-hidden="true">✦</span>
           </div>
@@ -710,7 +710,7 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
         : '';
 
       return `<div class="msg-row ${isUser ? 'user' : 'assistant'}">
-        ${isUser ? '' : '<div class="msg-avatar"><img src="icons/icon-192.png" alt="YakHub AI"></div>'}
+        ${isUser ? '' : '<div class="msg-avatar"><img src="icons/icon-192.png?v=2" alt="YakHub AI"></div>'}
         <div class="msg-bubble">
           ${traceHtml}
           ${imgsHtml}
