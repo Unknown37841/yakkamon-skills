@@ -425,6 +425,25 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
   text-overflow: ellipsis;
 }
 .tb-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.tb-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 2px 0 var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform .12s ease, filter .12s ease;
+}
+.tb-install-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
 .tb-profile-btn {
   display: inline-flex;
   align-items: center;
@@ -1318,16 +1337,18 @@ dialog.app-dlg::backdrop { background: rgba(7, 26, 38, .72); }
   .sidebar {
     position: fixed;
     top: 0; right: 0; bottom: 0;
-    z-index: 50;
+    z-index: 60;
     border-radius: 22px 0 0 22px;
     transform: translateX(106%);
     width: min(86vw, 310px);
   }
   .sidebar.open { transform: translateX(0); }
+  .sb-backdrop { z-index: 50; }
   .sb-backdrop.open { display: block; }
   .sb-close-btn, .tb-menu-btn { display: inline-flex; }
+  .tb-install-btn { height: 34px; padding: 0 8px; font-size: 11px; }
   .tb-icon-btn { width: 34px; height: 34px; border-radius: 10px; }
-  .tb-profile-btn { height: 34px; padding: 2px 8px 2px 3px; max-width: 112px; }
+  .tb-profile-btn { height: 34px; padding: 2px 8px 2px 3px; max-width: 102px; }
   .tb-prof-av { width: 24px; height: 24px; font-size: 11px; }
   .quota-strip { padding: 5px 10px; font-size: 11px; }
   .quota-chip { display: none; }
@@ -1335,6 +1356,10 @@ dialog.app-dlg::backdrop { background: rgba(7, 26, 38, .72); }
   .msg-bubble, .progress-card { max-width: 92%; }
   .hero h2 { font-size: 20px; }
   .composer-hint span:last-child { display: none; }
+}
+@media (max-width: 440px) {
+  .tb-title-box { display: none; }
+  .tb-install-btn .ti-txt { display: inline; }
 }
 
 @media (prefers-reduced-motion: reduce) {

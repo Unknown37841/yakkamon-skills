@@ -12,16 +12,15 @@
   <link rel="manifest" href="manifest.webmanifest?v=2">
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=1.0.1">
+  <link rel="stylesheet" href="styles.css?v=1.0.2">
 </head>
 <body>
   <div class="bg-stars" aria-hidden="true"></div>
   <div class="orb o1" aria-hidden="true"></div>
   <div class="orb o2" aria-hidden="true"></div>
 
-  <div class="sb-backdrop" id="sbBackdrop"></div>
-
   <div class="app-shell">
+    <div class="sb-backdrop" id="sbBackdrop"></div>
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="منوی دستیار هوشمند">
       <div class="sb-brand">
@@ -77,6 +76,10 @@
           </div>
         </div>
         <div class="tb-right">
+          <button type="button" class="tb-install-btn" id="btnTopInstall" title="نصب اپلیکیشن YakHub AI" aria-label="نصب اپلیکیشن YakHub AI">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            <span class="ti-txt">نصب اپ</span>
+          </button>
           <button type="button" class="tb-profile-btn" id="btnProfile" title="پروفایل و سهمیه امروز" aria-label="پروفایل و سهمیه امروز">
             <span class="tb-prof-av" id="tbProfAv">?</span>
             <span class="tb-prof-txt" id="tbProfTxt">ورود</span>
@@ -208,6 +211,6 @@
     <img id="lightboxImg" src="" alt="پیش‌نمایش تصویر">
   </div>
 
-  <script src="app.js?v=1.0.2"></script>
+  <script src="app.js?v=1.0.3"></script>
 </body>
 </html>

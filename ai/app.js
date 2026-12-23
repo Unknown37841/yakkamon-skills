@@ -1133,16 +1133,22 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     };
     $('lightbox').onclick = () => { $('lightbox').hidden = true; $('lightboxImg').src = ''; };
 
-    // Separate PWA Install for YakHub AI
+    // Separate PWA Install for YakHub AI (prominent in top bar AND sidebar, auto-hides once installed)
     const isStandalone = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if (isStandalone) $('btnInstallApp').hidden = true;
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); state.deferredInstall = e; $('btnInstallApp').hidden = false; });
-    window.addEventListener('appinstalled', () => { ping('app_installed'); state.deferredInstall = null; $('btnInstallApp').hidden = true; $('installDlg').close(); });
-    $('btnInstallApp').onclick = async () => {
+    const setInstallVisible = (show) => {
+      const topBtn = $('btnTopInstall');
+      const sbBtn = $('btnInstallApp');
+      if (topBtn) topBtn.hidden = !show;
+      if (sbBtn) sbBtn.hidden = !show;
+    };
+    const triggerInstall = async () => {
       ping('install_click');
       if (state.deferredInstall) {
         state.deferredInstall.prompt();
-        try { const c = await state.deferredInstall.userChoice; if (c?.outcome === 'accepted') $('btnInstallApp').hidden = true; } catch {}
+        try {
+          const c = await state.deferredInstall.userChoice;
+          if (c?.outcome === 'accepted') setInstallVisible(false);
+        } catch {}
         state.deferredInstall = null;
         return;
       }
@@ -1153,6 +1159,11 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
         : '<div class="ig-step"><strong>مرحله 1:</strong> از منوی سه‌نقطه مرورگر (Chrome یا Edge) روی <b>Install app</b> بزن.</div><div class="ig-step"><strong>مرحله 2:</strong> دکمه <b>Install</b> رو تأیید کن تا آیکون اختصاصی <b>YakHub AI</b> اضافه بشه.</div>';
       $('installDlg').showModal();
     };
+    setInstallVisible(!isStandalone);
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); state.deferredInstall = e; if (!isStandalone) setInstallVisible(true); });
+    window.addEventListener('appinstalled', () => { ping('app_installed'); state.deferredInstall = null; setInstallVisible(false); $('installDlg').close(); });
+    $('btnInstallApp').onclick = triggerInstall;
+    $('btnTopInstall').onclick = triggerInstall;
 
     // Live cross-tab sync when user signs in/out or switches chat on yakhub.zz.cd/
     window.addEventListener('storage', async (e) => {
