@@ -542,10 +542,12 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
 
   function getRemaining() {
     const q = state.quota || {};
-    const msgRem = Math.max(0, (q.messagesLimit ?? (state.user ? 200 : 10)) - (q.messagesUsed || 0));
-    const imgRem = q.isLoggedIn ? Math.max(0, (q.imagesLimit ?? 30) - (q.imagesUsed || 0)) : 0;
+    const msgLim = q.messagesLimit ?? (state.user ? 100 : 10);
+    const imgLim = q.imagesLimit ?? (state.user ? 30 : 2);
+    const msgRem = Math.max(0, msgLim - (q.messagesUsed || 0));
+    const imgRem = Math.max(0, imgLim - (q.imagesUsed || 0));
     const srchRem = q.isLoggedIn ? Math.max(0, (q.searchesLimit ?? 20) - (q.searchesUsed || 0)) : 0;
-    return { msgRem, imgRem, srchRem, msgLim: q.messagesLimit ?? (state.user ? 200 : 10), imgLim: q.imagesLimit ?? 30 };
+    return { msgRem, imgRem, srchRem, msgLim, imgLim };
   }
 
   function openProfileModal() {
@@ -564,8 +566,8 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
           </div>
         </div>
         <div class="prof-quota-grid">
-          <div class="prof-stat"><strong>${rem.msgRem}</strong><span>پیام باقی‌مانده امروز</span></div>
-          <div class="prof-stat"><strong>${rem.imgRem}</strong><span>عکس باقی‌مانده امروز</span></div>
+          <div class="prof-stat"><strong>${rem.msgRem}</strong><span>پیام باقی‌مانده (از ${rem.msgLim})</span></div>
+          <div class="prof-stat"><strong>${rem.imgRem}</strong><span>عکس باقی‌مانده (از ${rem.imgLim})</span></div>
         </div>
         <button type="button" class="dlg-btn danger" id="profLogoutBtn">خروج از حساب</button>
       `;
@@ -582,9 +584,9 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
         </div>
         <div class="prof-quota-grid">
           <div class="prof-stat"><strong>${rem.msgRem}</strong><span>پیام باقی‌مانده (از ${rem.msgLim})</span></div>
-          <div class="prof-stat"><strong>0</strong><span>ارسال عکس (نیاز به ورود)</span></div>
+          <div class="prof-stat"><strong>${rem.imgRem}</strong><span>عکس باقی‌مانده (از ${rem.imgLim})</span></div>
         </div>
-        <div class="prof-guest-note">بدون ورود با گوگل، روزانه فقط <strong>${rem.msgLim} پیام متنی</strong> می‌تونی بفرستی و <strong>ارسال عکس فعال نیست</strong>. با یک بار ورود، هم روی YakHub و هم YakHub AI لاگین می‌شی!</div>
+        <div class="prof-guest-note">بدون ورود با گوگل، روزانه <strong>${rem.msgLim} پیام</strong> و <strong>${rem.imgLim} عکس</strong> داری. با یک بار ورود، سهمیه‌ت به <strong>100 پیام و 30 عکس در روز</strong> افزایش پیدا می‌کنه!</div>
         <button type="button" class="dlg-btn" id="profLoginBtn">ورود با گوگل</button>
       `;
       $('profLoginBtn').onclick = () => { $('profileDlg').close(); openLoginModal(); };
@@ -619,7 +621,7 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
       profTxt.textContent = shortName;
     } else {
       strip.classList.remove('signed');
-      qText.textContent = `مهمان: ${rem.msgRem} پیام باقی‌مانده • ارسال عکس با ورود گوگل`;
+      qText.textContent = `مهمان: ${rem.msgRem} پیام • ${rem.imgRem} عکس باقی‌مانده`;
       qBtn.hidden = false;
       profBtn.classList.remove('signed');
       profAv.textContent = '👤';
@@ -627,10 +629,10 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     }
 
     const f = cfg.features || {};
-    const imgLocked = !state.user && f.requireLoginForImages;
+    const imgLocked = !state.user && rem.imgLim <= 0;
     const webLocked = !state.user && f.requireLoginForWebSearch;
     const deepLocked = !state.user && f.requireLoginForDeepReasoning;
-    $('btnPickImg').textContent = `🖼️ تصویر${imgLocked ? ' 🔒' : ''}`;
+    $('btnPickImg').textContent = `🖼️ تصویر${imgLocked ? ' 🔒' : (!state.user ? ` (${rem.imgRem})` : '')}`;
     $('btnPickImg').classList.toggle('locked', !!imgLocked);
     $('btnToggleWeb').hidden = f.webSearchEnabled === false;
     $('btnToggleWeb').textContent = `🌐 وب${webLocked ? ' 🔒' : ''}`;
@@ -639,10 +641,10 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     $('btnToggleDeep').textContent = `🧩 تحلیل عمیق${deepLocked ? ' 🔒' : ''}`;
     $('btnToggleDeep').classList.toggle('on', !!state.deepReasoning);
     $('btnToggleDeep').classList.toggle('locked', !!deepLocked);
-    $('chatInput').placeholder = state.user ? 'سؤالت رو بنویس یا عکس بفرست...' : 'سؤالت رو بنویس...';
+    $('chatInput').placeholder = 'سؤالت رو بنویس یا عکس بفرست...';
     $('hintImg').textContent = state.user
       ? `فقط تصویر (تا ${f.maxImagesPerMessage || 4} عکس)`
-      : `مهمان: تا ${rem.msgLim} پیام • عکس نیاز به ورود`;
+      : `مهمان: ${rem.msgLim} پیام و ${rem.imgLim} عکس روزانه`;
 
     const acc = $('sbAccount');
     if (state.user) {
@@ -659,7 +661,7 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
       $('sbAccOpen').onclick = (e) => { if (e.target.closest('#btnLogout')) return; closeSidebar(); openProfileModal(); };
       $('btnLogout').onclick = logoutUser;
     } else {
-      acc.innerHTML = `<button type="button" class="acc-btn" id="btnLoginSb">ورود با گوگل (10 پیام مهمان)</button>`;
+      acc.innerHTML = `<button type="button" class="acc-btn" id="btnLoginSb">ورود با گوگل (100 پیام + 30 عکس)</button>`;
       $('btnLoginSb').onclick = () => openLoginModal();
     }
   }
@@ -838,14 +840,22 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
   // Image handling (Images ONLY!)
   async function addImageFiles(fileList) {
     const f = state.config?.features || {};
-    if (!state.user && f.requireLoginForImages) {
+    const rem = getRemaining();
+    if (!state.user && rem.imgLim <= 0) {
       return openLoginModal('برای ارسال و تحلیل تصویر، لطفاً ابتدا وارد حساب گوگل شو.');
     }
-    const maxCount = f.maxImagesPerMessage || 4;
+    if (!state.user && rem.imgRem <= 0) {
+      return openLoginModal(`سهمیه ارسال عکس مهمان (${rem.imgLim} عکس در روز) تمام شده است. برای ارسال تا 30 عکس در روز، با گوگل وارد شو.`);
+    }
+    const maxCount = state.user ? (f.maxImagesPerMessage || 4) : Math.min(f.maxImagesPerMessage || 4, rem.imgRem);
     const maxMb = f.maxImageSizeMb || 5;
     for (const file of Array.from(fileList || [])) {
       if (state.pendingImages.length >= maxCount) {
-        showToast(`حداکثر ${maxCount} تصویر هم‌زمان مجاز است.`);
+        if (!state.user) {
+          openLoginModal(`در حالت مهمان حداکثر ${rem.imgRem} عکس باقی مانده است. برای ارسال تا 30 عکس، با گوگل وارد شو.`);
+        } else {
+          showToast(`حداکثر ${maxCount} تصویر هم‌زمان مجاز است.`);
+        }
         break;
       }
       if (!ALLOWED_MIMES.has(file.type)) {
@@ -879,13 +889,18 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
 
     const f = state.config?.features || {};
     if (!state.user) {
+      const rem = getRemaining();
       if (imagesToSend.length > 1 && f.requireLoginForMultiImage) {
         state.pendingRetry = { text, images: imagesToSend };
         return openLoginModal('برای مقایسه چند تصویر هم‌زمان، لطفاً ابتدا وارد حساب گوگل شو.');
       }
-      if (imagesToSend.length >= 1 && f.requireLoginForImages) {
+      if (imagesToSend.length >= 1 && rem.imgLim <= 0) {
         state.pendingRetry = { text, images: imagesToSend };
         return openLoginModal('برای تحلیل تصویر و اسکرین‌شات، لطفاً ابتدا وارد حساب گوگل شو.');
+      }
+      if (imagesToSend.length > rem.imgRem) {
+        state.pendingRetry = { text, images: imagesToSend };
+        return openLoginModal(`سهمیه ارسال عکس مهمان (${rem.imgLim} عکس در روز) کافی نیست. برای ارسال تا 30 عکس، با گوگل وارد شو.`);
       }
       if (state.useWebSearch && f.requireLoginForWebSearch) {
         state.pendingRetry = { text, images: imagesToSend };
@@ -1074,8 +1089,12 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     });
 
     $('btnPickImg').onclick = () => {
-      if (!state.user && state.config?.features?.requireLoginForImages) {
+      const rem = getRemaining();
+      if (!state.user && rem.imgLim <= 0) {
         return openLoginModal('برای ارسال و تحلیل تصویر، لطفاً ابتدا وارد حساب گوگل شو.');
+      }
+      if (!state.user && rem.imgRem <= 0) {
+        return openLoginModal(`سهمیه عکس مهمان (${rem.imgLim} عکس در روز) تمام شده است. برای ارسال تا 30 عکس، با گوگل وارد شو.`);
       }
       $('fileInput').click();
     };
