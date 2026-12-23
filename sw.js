@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yakkamon-skills-pwa-v1';
+const CACHE_NAME = 'yakhub-pwa-v2';
 const STATIC_ASSETS = [
   './manifest.webmanifest',
   './icons/icon-192.png',
@@ -29,8 +29,9 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Never intercept cross-origin requests (AI backend, Google login, fonts, etc.)
+  // Never intercept cross-origin requests or the standalone /ai/ PWA scope
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/ai' || url.pathname.startsWith('/ai/')) return;
 
   // Network-first for HTML navigation so site updates appear immediately when online
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
