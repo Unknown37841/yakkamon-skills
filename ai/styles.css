@@ -1116,6 +1116,26 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 .chip-toggle.locked { border-style: dashed; opacity: .88; }
 
 .previews { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+.img-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  background: #eaf8fc;
+  color: #164e63;
+  border: 1.5px solid #6ec2da;
+  border-radius: 12px;
+  padding: 5px 11px;
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: bold;
+  animation: slideFadeIn .22s var(--ease-out);
+}
+html[data-theme="dark"] .img-tip {
+  background: #133142;
+  color: #bae6fd;
+  border-color: #2d7390;
+}
 .thumb {
   position: relative;
   width: 58px; height: 58px;

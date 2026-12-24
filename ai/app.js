@@ -787,8 +787,9 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     $('btnToggleDeep').classList.toggle('locked', !!deepLocked);
     $('chatInput').placeholder = 'سؤالت رو بنویس یا عکس بفرست...';
     $('hintImg').textContent = state.user
-      ? `فقط تصویر (تا ${f.maxImagesPerMessage || 4} عکس)`
+      ? 'امکان پیست (Ctrl+V) یا رها کردن عکس'
       : `مهمان: ${rem.msgLim} پیام و ${rem.imgLim} عکس روزانه`;
+    updateImgTip();
 
     const acc = $('sbAccount');
     if (state.user) {
@@ -857,14 +858,40 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     });
   }
 
+  let imgTipTimer = null;
+  function updateImgTip(forceShow = false) {
+    const tip = $('imgTip');
+    if (!tip) return;
+    const f = state.config?.features || {};
+    const rem = getRemaining();
+    const maxPerMsg = f.maxImagesPerMessage || 4;
+    const maxAllowed = state.user ? maxPerMsg : Math.min(maxPerMsg, Math.max(0, rem.imgRem));
+    if (state.pendingImages.length > 0) {
+      clearTimeout(imgTipTimer);
+      imgTipTimer = null;
+      tip.textContent = `📸 انتخاب‌شده: ${state.pendingImages.length} از ${maxAllowed} عکس هم‌زمان در این پیام • سهمیه امروز: ${rem.imgRem} عکس باقی مانده`;
+      tip.hidden = false;
+      return;
+    }
+    if (forceShow) {
+      clearTimeout(imgTipTimer);
+      tip.textContent = `📸 فقط فایل تصویر (JPG, PNG, WebP, GIF) • حداکثر ${maxAllowed} عکس هم‌زمان در هر پیام (سهمیه امروز: ${rem.imgRem} عکس باقی مانده)`;
+      tip.hidden = false;
+      imgTipTimer = setTimeout(() => { imgTipTimer = null; if (!state.pendingImages.length) tip.hidden = true; }, 5500);
+      return;
+    }
+    if (!imgTipTimer) tip.hidden = true;
+  }
+
   function renderPreviews() {
     const wrap = $('previews');
-    if (!state.pendingImages.length) { wrap.hidden = true; wrap.innerHTML = ''; return; }
+    if (!state.pendingImages.length) { wrap.hidden = true; wrap.innerHTML = ''; updateImgTip(false); return; }
     wrap.hidden = false;
     wrap.innerHTML = state.pendingImages.map((img, idx) => `<div class="thumb"><img src="${img.previewUrl}" alt=""><button type="button" data-rm="${idx}" aria-label="حذف تصویر">×</button></div>`).join('');
     wrap.querySelectorAll('[data-rm]').forEach((b) => {
       b.onclick = () => { state.pendingImages.splice(Number(b.dataset.rm), 1); renderPreviews(); };
     });
+    updateImgTip(false);
   }
 
   const allCodeBlocks = [];
@@ -1277,6 +1304,7 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
       if (!state.user && rem.imgRem <= 0) {
         return openLoginModal(`سهمیه عکس مهمان (${rem.imgLim} عکس در روز) تمام شده است. برای ارسال تا 30 عکس، با گوگل وارد شو.`);
       }
+      updateImgTip(true);
       $('fileInput').click();
     };
     $('fileInput').onchange = (e) => { if (e.target.files?.length) addImageFiles(e.target.files); e.target.value = ''; };
