@@ -7,7 +7,123 @@
   const LS_GUEST = 'ykm_ai_guest_id';
   const LS_CONV = 'ykm_ai_active_conv';
   const LS_THEME = 'ykm_theme';
+  const LS_SFX = 'ykm_sfx';
   const ALLOWED_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+
+  const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  let audioCtx = null;
+  let masterFilter = null;
+  function getAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+      masterFilter = audioCtx.createBiquadFilter();
+      masterFilter.type = 'lowpass';
+      masterFilter.frequency.value = 2800;
+      masterFilter.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+  function isSfxOn() {
+    try { return localStorage.getItem(LS_SFX) !== 'off'; } catch { return true; }
+  }
+  function tone(freq, endFreq, dur, gainVal = 0.04, type = 'sine', delay = 0) {
+    try {
+      const ac = getAudio();
+      if (!ac || !masterFilter) return;
+      const t0 = ac.currentTime + delay;
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (endFreq !== freq) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(gainVal, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(masterFilter);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    } catch {}
+  }
+  function playSfx(kind = 'tap', force = false) {
+    if (!force && !isSfxOn()) return;
+    switch (kind) {
+      case 'tap': tone(500, 660, 0.055, 0.036, 'triangle'); break;
+      case 'open': tone(440, 520, 0.07, 0.034, 'sine'); tone(660, 740, 0.09, 0.03, 'triangle', 0.045); break;
+      case 'close': tone(460, 290, 0.08, 0.032, 'sine'); break;
+      case 'toggle_on': tone(520, 780, 0.085, 0.038, 'triangle'); break;
+      case 'toggle_off': tone(580, 390, 0.08, 0.03, 'sine'); break;
+      case 'send': tone(360, 690, 0.11, 0.042, 'triangle'); tone(740, 880, 0.09, 0.026, 'sine', 0.055); break;
+      case 'receive': tone(587, 587, 0.12, 0.034, 'sine'); tone(880, 880, 0.18, 0.032, 'sine', 0.085); break;
+      case 'copy': tone(700, 760, 0.06, 0.035, 'sine'); tone(988, 1046, 0.09, 0.03, 'sine', 0.055); break;
+      case 'theme_dark': tone(659, 622, 0.09, 0.03, 'sine'); tone(494, 392, 0.15, 0.03, 'triangle', 0.065); break;
+      case 'theme_light': tone(392, 494, 0.09, 0.03, 'sine'); tone(659, 784, 0.15, 0.03, 'triangle', 0.065); break;
+      case 'success': tone(523, 523, 0.09, 0.032, 'triangle'); tone(659, 659, 0.09, 0.032, 'triangle', 0.065); tone(784, 784, 0.16, 0.035, 'sine', 0.13); break;
+    }
+  }
+  function applySfx(on, persist = true) {
+    const btn = document.getElementById('btnSfx');
+    if (btn) {
+      btn.textContent = on ? '🔊' : '🔇';
+      btn.title = on ? 'قطع افکت صوتی' : 'فعال کردن افکت صوتی';
+      btn.setAttribute('aria-pressed', String(on));
+    }
+    if (persist) {
+      try { localStorage.setItem(LS_SFX, on ? 'on' : 'off'); } catch {}
+    }
+  }
+  function triggerAnim(el, cls) {
+    if (!el || prefersReducedMotion()) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+  function spawnSparkles(elOrX, yArg, count = 6, palette = ['#ffdc53', '#44c4e4', '#4ade80', '#fffdf6']) {
+    if (prefersReducedMotion()) return;
+    let cx = 0, cy = 0;
+    if (typeof elOrX === 'number') { cx = elOrX; cy = yArg; }
+    else if (elOrX && elOrX.getBoundingClientRect) {
+      const r = elOrX.getBoundingClientRect();
+      cx = r.left + r.width / 2;
+      cy = r.top + r.height / 2;
+    } else return;
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'yk-sparkle';
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      const dist = 20 + Math.random() * 28;
+      dot.style.left = `${cx}px`;
+      dot.style.top = `${cy}px`;
+      dot.style.background = palette[i % palette.length];
+      dot.style.setProperty('--dx', `${Math.round(Math.cos(angle) * dist)}px`);
+      dot.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist - 6)}px`);
+      dot.style.setProperty('--rot', `${Math.round(Math.random() * 140 - 70)}deg`);
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 560);
+    }
+  }
+  function smoothCloseDlg(dlg) {
+    if (!dlg || !dlg.open || dlg.classList.contains('closing')) return;
+    if (prefersReducedMotion()) { dlg.close(); return; }
+    dlg.classList.add('closing');
+    setTimeout(() => {
+      dlg.classList.remove('closing');
+      if (dlg.open) dlg.close();
+    }, 170);
+  }
+  function smoothCloseExport() {
+    const menu = $('exportMenu');
+    if (!menu || menu.hidden || menu.classList.contains('closing')) return;
+    if (prefersReducedMotion()) { menu.hidden = true; return; }
+    menu.classList.add('closing');
+    setTimeout(() => {
+      menu.classList.remove('closing');
+      menu.hidden = true;
+    }, 145);
+  }
 
   function getTheme() {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -50,7 +166,8 @@
     gisLoaded: false,
     pendingRetry: null,
     currentWallet: '',
-    deferredInstall: null
+    deferredInstall: null,
+    animLastIdx: -1
   };
 
   const $ = (id) => document.getElementById(id);
@@ -809,7 +926,8 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
         ? `<div class="msg-actions"><button type="button" class="msg-copy-btn" data-copy-msg="${mi}">کپی پاسخ</button>${m.latencyMs ? `<span>${(m.latencyMs / 1000).toFixed(1)}s</span>` : ''}</div>`
         : '';
 
-      return `<div class="msg-row ${isUser ? 'user' : 'assistant'}">
+      const animCls = mi === state.animLastIdx ? (isUser ? ' anim-user' : ' anim-bot') : '';
+      return `<div class="msg-row ${isUser ? 'user' : 'assistant'}${animCls}">
         ${isUser ? '' : '<div class="msg-avatar"><img src="icons/icon-192.png?v=2" alt="YakHub AI"></div>'}
         <div class="msg-bubble">
           ${traceHtml}
@@ -833,15 +951,18 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
       b.onclick = async () => {
         const msg = state.messages[Number(b.dataset.copyMsg)];
         const ok = await copyText(stripMdLight(msg?.content || ''));
+        if (ok) { playSfx('copy'); spawnSparkles(b, 0, 5, ['#4ade80', '#ffdc53', '#67d4f0']); }
         showToast(ok ? 'پاسخ کپی شد ✓' : 'کپی ناموفق بود.');
       };
     });
     inner.querySelectorAll('[data-copy-code]').forEach((b) => {
       b.onclick = async () => {
         const ok = await copyText(allCodeBlocks[Number(b.dataset.copyCode)] || '');
+        if (ok) { playSfx('copy'); spawnSparkles(b, 0, 5, ['#4ade80', '#ffdc53']); }
         showToast(ok ? 'کد کپی شد ✓' : 'کپی ناموفق بود.');
       };
     });
+    state.animLastIdx = -1;
   }
 
   function renderAll() {
@@ -944,6 +1065,10 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
       previews: imagesToSend.map((i) => i.previewUrl),
       createdAt: new Date().toISOString()
     });
+    state.animLastIdx = state.messages.length - 1;
+    playSfx('send');
+    triggerAnim($('btnSend'), 'send-pop');
+    spawnSparkles($('btnSend'), 0, 7, ['#ffdc53', '#44c4e4', '#fffdf6']);
     state.sending = true;
     startProgress();
     renderAll();
@@ -1050,6 +1175,8 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
       traceSteps,
       createdAt: r.createdAt || new Date().toISOString()
     });
+    state.animLastIdx = state.messages.length - 1;
+    playSfx('receive');
     loadConversations();
     if (r.savedMemories?.length) loadMemories();
   }
@@ -1061,12 +1188,14 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
   }
 
   function closeSidebar() {
+    if ($('sidebar').classList.contains('open')) playSfx('close');
     $('sidebar').classList.remove('open');
     $('sbBackdrop').classList.remove('open');
   }
 
   function newChat() {
     if (state.sending) return showToast('لطفاً صبر کن پاسخ فعلی کامل شود.');
+    playSfx('open');
     state.conversationId = '';
     state.messages = [];
     state.pendingImages = [];
@@ -1078,16 +1207,30 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
 
   // Bind UI events
   function bindEvents() {
-    $('btnOpenSb').onclick = () => { $('sidebar').classList.add('open'); $('sbBackdrop').classList.add('open'); };
+    $('btnOpenSb').onclick = () => { playSfx('open'); $('sidebar').classList.add('open'); $('sbBackdrop').classList.add('open'); };
     $('btnCloseSb').onclick = closeSidebar;
     $('sbBackdrop').onclick = closeSidebar;
     $('btnNewChat').onclick = newChat;
     $('btnTopNew').onclick = newChat;
-    $('btnTheme').onclick = () => applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    $('btnSfx').onclick = () => {
+      const next = !isSfxOn();
+      applySfx(next, true);
+      triggerAnim($('btnSfx'), 'spin-pop');
+      if (next) { playSfx('success', true); spawnSparkles($('btnSfx'), 0, 5, ['#4ade80', '#ffdc53']); }
+    };
+    applySfx(isSfxOn(), false);
+    $('btnTheme').onclick = () => {
+      const next = getTheme() === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      playSfx(next === 'dark' ? 'theme_dark' : 'theme_light');
+      triggerAnim($('btnTheme'), 'spin-pop');
+      spawnSparkles($('btnTheme'), 0, 6, next === 'dark' ? ['#67d4f0', '#ffdc53'] : ['#ffdc53', '#ff9f43', '#44c4e4']);
+    };
     applyTheme(getTheme(), false);
 
     document.querySelectorAll('[data-sb-tab]').forEach((b) => {
       b.onclick = async () => {
+        playSfx('tap');
         state.sbTab = b.dataset.sbTab;
         if (state.sbTab === 'memory' && state.user) await loadMemories();
         renderSidebarList();
@@ -1097,23 +1240,31 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     $('btnExport').onclick = (e) => {
       e.stopPropagation();
       const menu = $('exportMenu');
-      const willOpen = menu.hidden;
-      menu.hidden = !willOpen;
+      const willOpen = menu.hidden || menu.classList.contains('closing');
       if (willOpen) {
+        menu.classList.remove('closing');
+        menu.hidden = false;
+        playSfx('open');
         const r = $('btnExport').getBoundingClientRect();
         menu.style.top = `${Math.max(10, Math.min(window.innerHeight - 310, r.bottom + 8))}px`;
         menu.style.left = `${Math.max(10, Math.min(window.innerWidth - 266, r.left))}px`;
+      } else {
+        playSfx('close');
+        smoothCloseExport();
       }
     };
-    $('btnCloseExport').onclick = () => { $('exportMenu').hidden = true; };
-    document.querySelectorAll('[data-export]').forEach((b) => { b.onclick = () => exportChat(b.dataset.export); });
+    $('btnCloseExport').onclick = () => { playSfx('close'); smoothCloseExport(); };
+    document.querySelectorAll('[data-export]').forEach((b) => {
+      b.onclick = () => { playSfx('copy'); spawnSparkles(b, 0, 5); smoothCloseExport(); exportChat(b.dataset.export); };
+    });
     document.addEventListener('click', (e) => {
       if (!$('exportMenu').hidden && !e.target.closest('#exportMenu') && !e.target.closest('#btnExport')) {
-        $('exportMenu').hidden = true;
+        smoothCloseExport();
       }
     });
 
     $('btnPickImg').onclick = () => {
+      playSfx('tap');
       const rem = getRemaining();
       if (!state.user && rem.imgLim <= 0) {
         return openLoginModal('برای ارسال و تحلیل تصویر، لطفاً ابتدا وارد حساب گوگل شو.');
@@ -1126,11 +1277,17 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     $('fileInput').onchange = (e) => { if (e.target.files?.length) addImageFiles(e.target.files); e.target.value = ''; };
     $('btnToggleWeb').onclick = () => {
       if (!state.user && state.config?.features?.requireLoginForWebSearch) return openLoginModal('برای جست‌وجوی وب، لطفاً ابتدا وارد حساب گوگل شو.');
-      state.useWebSearch = !state.useWebSearch; renderHeaderAndAccount();
+      state.useWebSearch = !state.useWebSearch;
+      playSfx(state.useWebSearch ? 'toggle_on' : 'toggle_off');
+      if (state.useWebSearch) spawnSparkles($('btnToggleWeb'), 0, 5, ['#44c4e4', '#ffdc53']);
+      renderHeaderAndAccount();
     };
     $('btnToggleDeep').onclick = () => {
       if (!state.user && state.config?.features?.requireLoginForDeepReasoning) return openLoginModal('برای حالت تحلیل عمیق، لطفاً ابتدا وارد حساب گوگل شو.');
-      state.deepReasoning = !state.deepReasoning; renderHeaderAndAccount();
+      state.deepReasoning = !state.deepReasoning;
+      playSfx(state.deepReasoning ? 'toggle_on' : 'toggle_off');
+      if (state.deepReasoning) spawnSparkles($('btnToggleDeep'), 0, 5, ['#ffdc53', '#ff6b8b']);
+      renderHeaderAndAccount();
     };
 
     $('btnSend').onclick = () => sendMessage();
@@ -1152,19 +1309,21 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
       if (e.dataTransfer?.files?.length) addImageFiles(e.dataTransfer.files);
     });
 
-    // Dialogs & Lightbox
-    $('btnCloseLogin').onclick = () => $('loginDlg').close();
-    $('loginDlg').onclick = (e) => { if (e.target === $('loginDlg')) $('loginDlg').close(); };
-    $('btnProfile').onclick = openProfileModal;
-    $('quotaLoginBtn').onclick = () => openLoginModal();
-    $('btnCloseProfile').onclick = () => $('profileDlg').close();
-    $('profileDlg').onclick = (e) => { if (e.target === $('profileDlg')) $('profileDlg').close(); };
-    $('btnCloseInstall').onclick = () => $('installDlg').close();
-    $('btnOkInstall').onclick = () => $('installDlg').close();
-    $('installDlg').onclick = (e) => { if (e.target === $('installDlg')) $('installDlg').close(); };
-    $('btnCloseDonate').onclick = () => $('donateDlg').close();
-    $('donateDlg').onclick = (e) => { if (e.target === $('donateDlg')) $('donateDlg').close(); };
+    // Dialogs & Lightbox (soft animated close + cozy chimes)
+    $('btnCloseLogin').onclick = () => { playSfx('close'); smoothCloseDlg($('loginDlg')); };
+    $('loginDlg').onclick = (e) => { if (e.target === $('loginDlg')) { playSfx('close'); smoothCloseDlg($('loginDlg')); } };
+    $('btnProfile').onclick = () => { playSfx('open'); openProfileModal(); };
+    $('quotaLoginBtn').onclick = () => { playSfx('open'); openLoginModal(); };
+    $('btnCloseProfile').onclick = () => { playSfx('close'); smoothCloseDlg($('profileDlg')); };
+    $('profileDlg').onclick = (e) => { if (e.target === $('profileDlg')) { playSfx('close'); smoothCloseDlg($('profileDlg')); } };
+    $('btnCloseInstall').onclick = () => { playSfx('close'); smoothCloseDlg($('installDlg')); };
+    $('btnOkInstall').onclick = () => { playSfx('close'); smoothCloseDlg($('installDlg')); };
+    $('installDlg').onclick = (e) => { if (e.target === $('installDlg')) { playSfx('close'); smoothCloseDlg($('installDlg')); } };
+    $('btnCloseDonate').onclick = () => { playSfx('close'); smoothCloseDlg($('donateDlg')); };
+    $('donateDlg').onclick = (e) => { if (e.target === $('donateDlg')) { playSfx('close'); smoothCloseDlg($('donateDlg')); } };
     $('btnDonate').onclick = async () => {
+      playSfx('open');
+      spawnSparkles($('btnDonate'), 0, 6, ['#ff6b8b', '#ffdc53', '#fffdf6']);
       $('btnCopyWallet').textContent = 'کپی آدرس ولت';
       $('donateDlg').showModal();
       const res = await apiFetch('/api/widget/config');
@@ -1173,6 +1332,7 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     $('btnCopyWallet').onclick = async () => {
       if (!state.currentWallet) return;
       const ok = await copyText(state.currentWallet);
+      if (ok) { playSfx('success'); spawnSparkles($('btnCopyWallet'), 0, 8, ['#4ade80', '#ffdc53', '#67d4f0']); }
       $('btnCopyWallet').textContent = ok ? 'کپی شد! ✓' : 'کپی دستی انجام بده';
     };
     $('lightbox').onclick = () => { $('lightbox').hidden = true; $('lightboxImg').src = ''; };
@@ -1209,10 +1369,14 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     $('btnInstallApp').onclick = triggerInstall;
     $('btnTopInstall').onclick = triggerInstall;
 
-    // Live cross-tab sync when user signs in/out or toggles dark mode on yakhub.zz.cd/
+    // Live cross-tab sync when user signs in/out or toggles dark mode/SFX on yakhub.zz.cd/
     window.addEventListener('storage', async (e) => {
       if (e.key === LS_THEME) {
         applyTheme(e.newValue === 'dark' ? 'dark' : 'light', false);
+        return;
+      }
+      if (e.key === LS_SFX) {
+        applySfx(e.newValue !== 'off', false);
         return;
       }
       if (e.key === LS_TOKEN) {

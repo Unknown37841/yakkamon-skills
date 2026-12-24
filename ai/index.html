@@ -26,12 +26,13 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=1.1.0">
+  <link rel="stylesheet" href="styles.css?v=1.2.0">
 </head>
 <body>
   <div class="bg-stars" aria-hidden="true"></div>
   <div class="orb o1" aria-hidden="true"></div>
   <div class="orb o2" aria-hidden="true"></div>
+  <div class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <div class="app-shell">
     <div class="sb-backdrop" id="sbBackdrop"></div>
@@ -90,6 +91,7 @@
           </div>
         </div>
         <div class="tb-right">
+          <button type="button" class="tb-icon-btn" id="btnSfx" title="قطع / وصل افکت صوتی" aria-label="قطع یا وصل افکت صوتی">🔊</button>
           <button type="button" class="tb-icon-btn" id="btnTheme" title="تغییر حالت تاریک / روشن" aria-label="تغییر حالت تاریک و روشن">🌙</button>
           <button type="button" class="tb-install-btn" id="btnTopInstall" title="نصب اپلیکیشن YakHub AI" aria-label="نصب اپلیکیشن YakHub AI">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
@@ -226,6 +228,6 @@
     <img id="lightboxImg" src="" alt="پیش‌نمایش تصویر">
   </div>
 
-  <script src="app.js?v=1.1.0"></script>
+  <script src="app.js?v=1.2.0"></script>
 </body>
 </html>

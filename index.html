@@ -706,10 +706,81 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
 #ykInstallGuide .igSub{font-size:12px;color:#476478}
 #ykInstallGuide .igStep{background:#eaf8fc;border:1.5px solid #2b8fae;border-radius:12px;padding:8px 11px;margin-top:8px;font-size:13px}
 #ykInstallGuide .igClose{width:100%;margin-top:12px;background:#ffdc53;color:#142337;border:2px solid #142337;border-radius:12px;padding:7px 10px;min-height:38px;box-shadow:0 2px 0 #142337;font-size:14px}
-#ykThemeBtn{display:inline-flex;align-items:center;justify-content:center;background:#fffdf6;border:2px solid #142337;color:#142337;font:bold 15px Tahoma,Arial,sans-serif;padding:0;width:38px;height:38px;min-height:38px;border-radius:24px;box-shadow:0 3px #142337;cursor:pointer;line-height:1}
-#ykThemeBtn:hover{background:#ffdc53}
-@media(max-width:840px){#ykHdrActions{top:6px;right:10px;gap:5px}#ykThemeBtn{width:34px;height:34px;min-height:34px;font-size:14px}#ykAiLink{min-height:34px;padding:4px 9px;font-size:12px}#ykAiLink .aiFull{display:none}#ykAiLink .aiShort{display:inline}#ykInstallBtn{min-height:34px;font-size:12px;padding:4px 10px}#ykDonateBtn{min-height:34px;min-width:36px;padding:4px 9px}#ykDonateBtn .dnLbl{display:none}}
-@media(max-width:400px){#ykHdrActions{gap:4px;right:8px}#ykThemeBtn{width:32px;height:32px;min-height:32px;font-size:13px}#ykAiLink{min-height:32px;padding:3px 7px;font-size:11px}#ykDonateBtn{min-height:32px;min-width:32px;padding:3px 6px}#ykInstallBtn{min-height:32px;padding:3px 7px;font-size:11px;gap:3px}#ykAccount{left:8px;padding:4px 8px;font-size:11px;max-width:124px;min-height:32px}}
+#ykThemeBtn,#ykSfxBtn{display:inline-flex;align-items:center;justify-content:center;background:#fffdf6;border:2px solid #142337;color:#142337;font:bold 15px Tahoma,Arial,sans-serif;padding:0;width:38px;height:38px;min-height:38px;border-radius:24px;box-shadow:0 3px #142337;cursor:pointer;line-height:1}
+#ykThemeBtn:hover,#ykSfxBtn:hover{background:#ffdc53}
+@media(max-width:840px){#ykHdrActions{top:6px;right:10px;gap:5px}#ykThemeBtn,#ykSfxBtn{width:34px;height:34px;min-height:34px;font-size:14px}#ykAiLink{min-height:34px;padding:4px 9px;font-size:12px}#ykAiLink .aiFull{display:none}#ykAiLink .aiShort{display:inline}#ykInstallBtn{min-height:34px;font-size:12px;padding:4px 10px}#ykDonateBtn{min-height:34px;min-width:36px;padding:4px 9px}#ykDonateBtn .dnLbl{display:none}}
+@media(max-width:410px){#ykHdrActions{gap:3px;right:7px}#ykThemeBtn,#ykSfxBtn{width:30px;height:30px;min-height:30px;font-size:13px}#ykAiLink{min-height:30px;padding:3px 6px;font-size:11px}#ykDonateBtn{min-height:30px;min-width:30px;padding:3px 5px}#ykDonateBtn svg{width:15px;height:15px}#ykInstallBtn{min-height:30px;padding:3px 6px;font-size:10.5px;gap:2px}#ykInstallBtn svg{width:13px;height:13px}#ykAccount{left:7px;padding:3px 8px;font-size:10.5px;max-width:106px;min-height:30px}}
+@media(max-width:345px){#ykInstallBtn span{display:none}#ykInstallBtn{width:30px;padding:0;justify-content:center}}
+
+/* ===== Cozy Motion, Living Sky, Tactile Springs & Sparkle Effects ===== */
+:root{--yk-spring:cubic-bezier(.22,1.38,.36,1);--yk-ease:cubic-bezier(.16,1,.3,1)}
+body,header,main,nav,#universal,#modes,#school .bar,#allPanel,article,.box,.hero,#lessons details,dialog,#ykLiveUpdates{transition:background-color .3s var(--yk-ease),border-color .28s var(--yk-ease),color .26s var(--yk-ease),box-shadow .26s var(--yk-ease)}
+
+/* Drifting clouds & lively header badge */
+header use[href="#cloud"]{animation:ykCloudDrift 26s ease-in-out infinite;will-change:transform}
+header use[href="#cloud"]:nth-of-type(2){animation-duration:34s;animation-delay:-14s;opacity:.86}
+header use[href="#cloud"]:nth-of-type(3){animation-duration:22s;animation-delay:-8s;opacity:.92}
+@keyframes ykCloudDrift{0%,100%{transform:translateX(-48px)}50%{transform:translateX(56px)}}
+header h1{transition:transform .28s var(--yk-spring);cursor:default}
+header h1:hover{transform:scale(1.04) translateY(-2px)}
+header strong{animation:ykBadgeFloat 4.2s ease-in-out infinite}
+@keyframes ykBadgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+
+/* Ambient drifting sky fireflies / pollen motes */
+.yk-motes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.yk-motes i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffdc53;box-shadow:0 0 10px 2px rgba(255,220,83,.72);opacity:0;animation:ykMoteDrift 12s ease-in-out infinite}
+.yk-motes i:nth-child(2n){background:#67d4f0;box-shadow:0 0 10px 2px rgba(103,212,240,.65);width:5px;height:5px}
+.yk-motes i:nth-child(1){top:16%;right:8%;animation-duration:10.5s}
+.yk-motes i:nth-child(2){top:32%;left:10%;animation-duration:13.5s;animation-delay:-3s}
+.yk-motes i:nth-child(3){top:66%;right:6%;animation-duration:11.5s;animation-delay:-6s}
+.yk-motes i:nth-child(4){top:78%;left:9%;animation-duration:10s;animation-delay:-2s}
+.yk-motes i:nth-child(5){top:44%;left:4%;animation-duration:14s;animation-delay:-8s}
+.yk-motes i:nth-child(6){top:22%;left:22%;animation-duration:12s;animation-delay:-4.5s}
+.yk-motes i:nth-child(7){top:84%;right:14%;animation-duration:11s;animation-delay:-1.5s}
+.yk-motes i:nth-child(8){top:54%;right:16%;animation-duration:13s;animation-delay:-5s}
+@keyframes ykMoteDrift{0%{opacity:0;transform:translate3d(0,14px,0) scale(.5)}22%{opacity:.78}52%{opacity:.42;transform:translate3d(-16px,-22px,0) scale(1.15)}80%{opacity:.8}100%{opacity:0;transform:translate3d(10px,-42px,0) scale(.45)}}
+
+/* Tactile spring buttons + hover sheen sweep on golden CTAs */
+button,#ykAiLink,.dnContact{position:relative;overflow:hidden;transition:transform .2s var(--yk-spring),box-shadow .18s var(--yk-ease),background-color .2s var(--yk-ease),border-color .2s var(--yk-ease),filter .16s ease,color .2s ease}
+button.gt,#lessons summary,.hero summary,details summary{overflow:visible}
+#ykInstallBtn::after,#ykDonateDlg .dnCopy::after,#ykInstallGuide .igClose::after,.pane .cta::after,#modes button[aria-pressed=true]::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 22%,rgba(255,255,255,.45) 48%,transparent 72%);transform:translateX(130%);pointer-events:none;transition:transform .55s var(--yk-ease)}
+#ykInstallBtn:hover::after,#ykDonateDlg .dnCopy:hover::after,#ykInstallGuide .igClose:hover::after,.pane .cta:hover::after,#modes button[aria-pressed=true]:hover::after{transform:translateX(-130%)}
+#ykThemeBtn:hover,#ykSfxBtn:hover,#ykAiLink:hover,#ykDonateBtn:hover,#ykInstallBtn:hover,#ykAccount:hover,#modes button:hover,#tabs button:hover,#topics button:hover,.tools button:hover,.pane button:hover,article .learn:hover,#ykDonateDlg .dnCopy:hover,#ykDonateDlg .dnContact:hover,#ykInstallGuide .igClose:hover{transform:translateY(-2px)}
+button:not(.gt):active,#ykAiLink:active,.dnContact:active{transform:translateY(2px) scale(.95);box-shadow:0 1px 0 rgba(0,0,0,.32)!important}
+@keyframes ykHeartBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.25)}50%{transform:scale(.95)}75%{transform:scale(1.16)}}
+#ykDonateBtn:hover svg{animation:ykHeartBeat .65s var(--yk-spring)}
+@keyframes ykSpinPop{0%{transform:scale(.72) rotate(-32deg)}60%{transform:scale(1.18) rotate(10deg)}100%{transform:scale(1) rotate(0deg)}}
+.yk-spin-pop{animation:ykSpinPop .38s var(--yk-spring)!important}
+
+/* Smooth cards, hover lift & star burst */
+article,.hero,#lessons details,.box{transition:transform .22s var(--yk-spring),box-shadow .2s var(--yk-ease),border-color .22s var(--yk-ease),background-color .26s var(--yk-ease)}
+article:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--b)}
+html[data-theme="dark"] article:hover{box-shadow:0 6px 0 #040c12}
+#lessons details:hover,.hero:hover{transform:translateY(-2px)}
+@keyframes ykStarPop{0%{transform:scale(.7) rotate(-18deg)}55%{transform:scale(1.38) rotate(10deg)}100%{transform:scale(1) rotate(0deg)}}
+article button.yk-star-pop{animation:ykStarPop .4s var(--yk-spring)}
+
+/* Smooth mode switching & details expand */
+.yk-pane-in{animation:ykPaneIn .3s var(--yk-ease) both}
+@keyframes ykPaneIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+#lessons details[open] .answer,.hero[open] .content,#allPanel:not([hidden]){animation:ykSlideIn .26s var(--yk-ease) both}
+@keyframes ykSlideIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Smooth dialogs & backdrop */
+dialog[open]{animation:ykDlgPop .28s var(--yk-spring) both}
+dialog[open]::backdrop{animation:ykBdIn .22s var(--yk-ease) both}
+dialog.yk-closing{animation:ykDlgOut .18s var(--yk-ease) forwards!important}
+dialog.yk-closing::backdrop{animation:ykBdOut .18s var(--yk-ease) forwards!important}
+@keyframes ykDlgPop{from{opacity:0;transform:scale(.9) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes ykDlgOut{from{opacity:1;transform:scale(1) translateY(0)}to{opacity:0;transform:scale(.93) translateY(10px)}}
+@keyframes ykBdIn{from{opacity:0}to{opacity:1}}
+@keyframes ykBdOut{from{opacity:1}to{opacity:0}}
+
+/* Click sparkle particles */
+.yk-sparkle{position:fixed;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:2147483640;animation:ykSparkFly .52s var(--yk-ease) forwards}
+@keyframes ykSparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(0deg)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2) rotate(var(--rot))}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 
 /* ===== Midnight-Ocean Dark Mode (synced via localStorage ykm_theme) ===== */
 html[data-theme="dark"]{color-scheme:dark}
@@ -818,8 +889,8 @@ html[data-theme="dark"] #ykLiveUpdates a{color:#7dd3fc}
 html[data-theme="dark"] .ykUpdBadge{background:#ffdc53;color:#0f222e;border-color:#08161f}
 html[data-theme="dark"] #ykAccount{background:#0f222e;color:#ecf5f9;border-color:#2d556c;box-shadow:0 3px #040c12}
 html[data-theme="dark"] #ykAccount:hover{background:#ffdc53;color:#0f222e}
-html[data-theme="dark"] #ykThemeBtn{background:#0f222e;color:#ffdc53;border-color:#2d556c;box-shadow:0 3px #040c12}
-html[data-theme="dark"] #ykThemeBtn:hover{background:#183d50}
+html[data-theme="dark"] #ykThemeBtn,html[data-theme="dark"] #ykSfxBtn{background:#0f222e;color:#ffdc53;border-color:#2d556c;box-shadow:0 3px #040c12}
+html[data-theme="dark"] #ykThemeBtn:hover,html[data-theme="dark"] #ykSfxBtn:hover{background:#183d50}
 html[data-theme="dark"] #ykInstallBtn{background:#ffdc53;color:#0f222e;border-color:#08161f;box-shadow:0 3px #040c12}
 html[data-theme="dark"] #ykAiLink{background:linear-gradient(135deg,#15455a,#0b2330);border-color:#44c4e4;color:#ffdc53;box-shadow:0 3px #040c12}
 html[data-theme="dark"] #ykDonateBtn{background:#3a1826;border-color:#8f3250;color:#ffc2d1;box-shadow:0 3px #040c12}
@@ -880,6 +951,73 @@ html[data-theme="dark"] #ykStay{color:#0f222e}
  actions.id='ykHdrActions'
  hdr.append(actions)
 
+ // Ambient drifting sky motes
+ const prefersRM=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+ if(!document.querySelector('.yk-motes')){
+  const m=document.createElement('div');m.className='yk-motes';m.setAttribute('aria-hidden','true')
+  m.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>'
+  document.body.prepend(m)
+ }
+
+ // Shared cozy Web Audio SFX engine (synced via localStorage ykm_sfx with /ai/)
+ const LS_SFX='ykm_sfx'
+ let actx=null,flt=null
+ const getAc=()=>{
+  if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;actx=new AC();flt=actx.createBiquadFilter();flt.type='lowpass';flt.frequency.value=2800;flt.connect(actx.destination)}
+  if(actx.state==='suspended')actx.resume().catch(()=>{})
+  return actx
+ }
+ const isSfxOn=()=>{try{return localStorage.getItem(LS_SFX)!=='off'}catch{return true}}
+ const tone=(f1,f2,dur,gv=.038,tp='sine',dl=0)=>{
+  try{const ac=getAc();if(!ac||!flt)return;const t0=ac.currentTime+dl,o=ac.createOscillator(),g=ac.createGain();o.type=tp;o.frequency.setValueAtTime(f1,t0);if(f2!==f1)o.frequency.exponentialRampToValueAtTime(Math.max(40,f2),t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(gv,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(flt);o.start(t0);o.stop(t0+dur+.02)}catch{}
+ }
+ const playSfx=(k,force=false)=>{
+  if(!force&&!isSfxOn())return
+  if(k==='tap')tone(500,660,.055,.034,'triangle')
+  else if(k==='nav'){tone(440,494,.065,.03,'triangle');tone(587,659,.08,.026,'sine',.04)}
+  else if(k==='open'){tone(440,520,.07,.032,'sine');tone(660,740,.09,.028,'triangle',.045)}
+  else if(k==='close')tone(460,290,.08,.03,'sine')
+  else if(k==='star'){tone(523,523,.08,.032,'triangle');tone(659,659,.08,.032,'triangle',.055);tone(784,880,.14,.034,'sine',.11)}
+  else if(k==='unstar')tone(420,310,.075,.028,'sine')
+  else if(k==='copy'){tone(700,760,.06,.033,'sine');tone(988,1046,.09,.028,'sine',.055)}
+  else if(k==='theme_dark'){tone(659,622,.09,.03,'sine');tone(494,392,.15,.03,'triangle',.065)}
+  else if(k==='theme_light'){tone(392,494,.09,.03,'sine');tone(659,784,.15,.03,'triangle',.065)}
+  else if(k==='success'){tone(523,523,.09,.032,'triangle');tone(659,659,.09,.032,'triangle',.065);tone(784,784,.16,.035,'sine',.13)}
+ }
+ const animOnce=(el,cls)=>{if(!el||prefersRM())return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+ const sparkles=(el,n=6,pal=['#ffdc53','#44c4e4','#4ade80','#fffdf6'])=>{
+  if(prefersRM()||!el?.getBoundingClientRect)return
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2
+  for(let i=0;i<n;i++){
+   const d=document.createElement('span');d.className='yk-sparkle'
+   const a=(Math.PI*2*i)/n+(Math.random()-.5)*.45,dist=18+Math.random()*26
+   d.style.left=cx+'px';d.style.top=cy+'px';d.style.background=pal[i%pal.length]
+   d.style.setProperty('--dx',Math.round(Math.cos(a)*dist)+'px')
+   d.style.setProperty('--dy',Math.round(Math.sin(a)*dist-6)+'px')
+   d.style.setProperty('--rot',Math.round(Math.random()*140-70)+'deg')
+   document.body.append(d);setTimeout(()=>d.remove(),560)
+  }
+ }
+ const smoothClose=d=>{
+  if(!d||!d.open||d.classList.contains('yk-closing'))return
+  if(prefersRM()){d.close();return}
+  d.classList.add('yk-closing')
+  setTimeout(()=>{d.classList.remove('yk-closing');if(d.open)d.close()},170)
+ }
+
+ // Sound toggle button (synced with /ai/)
+ const sfxBtn=document.createElement('button')
+ sfxBtn.type='button';sfxBtn.id='ykSfxBtn';sfxBtn.setAttribute('aria-label','قطع یا وصل افکت صوتی')
+ const applySfx=(on,persist)=>{
+  sfxBtn.textContent=on?'🔊':'🔇'
+  sfxBtn.title=on?'قطع افکت صوتی':'فعال کردن افکت صوتی'
+  sfxBtn.setAttribute('aria-pressed',String(on))
+  if(persist){try{localStorage.setItem(LS_SFX,on?'on':'off')}catch{}}
+ }
+ sfxBtn.onclick=()=>{const next=!isSfxOn();applySfx(next,true);animOnce(sfxBtn,'yk-spin-pop');if(next){playSfx('success',true);sparkles(sfxBtn,5,['#4ade80','#ffdc53'])}}
+ applySfx(isSfxOn(),false)
+ actions.append(sfxBtn)
+
  // Theme toggle (synced via localStorage ykm_theme with /ai/ and chat widget)
  const LS_THEME='ykm_theme'
  const themeBtn=document.createElement('button')
@@ -897,10 +1035,47 @@ html[data-theme="dark"] #ykStay{color:#0f222e}
   if(persist){try{localStorage.setItem(LS_THEME,dark?'dark':'light')}catch{}}
   try{window.dispatchEvent(new CustomEvent('ykm-theme-change',{detail:{theme:dark?'dark':'light'}}))}catch{}
  }
- themeBtn.onclick=()=>applyTheme(getTheme()==='dark'?'light':'dark',true)
+ themeBtn.onclick=()=>{
+  const next=getTheme()==='dark'?'light':'dark'
+  applyTheme(next,true)
+  playSfx(next==='dark'?'theme_dark':'theme_light')
+  animOnce(themeBtn,'yk-spin-pop')
+  sparkles(themeBtn,6,next==='dark'?['#67d4f0','#ffdc53']:['#ffdc53','#ff9f43','#44c4e4'])
+ }
  applyTheme(getTheme(),false)
- window.addEventListener('storage',e=>{if(e.key===LS_THEME)applyTheme(e.newValue==='dark'?'dark':'light',false)})
+ window.addEventListener('storage',e=>{if(e.key===LS_THEME)applyTheme(e.newValue==='dark'?'dark':'light',false);else if(e.key===LS_SFX)applySfx(e.newValue!=='off',false)})
  actions.append(themeBtn)
+
+ // Global delegated cozy SFX + micro-sparkles + smooth pane transition
+ document.addEventListener('click',e=>{
+  const el=e.target.closest('button,summary,#ykAiLink')
+  if(!el||el.id==='ykThemeBtn'||el.id==='ykSfxBtn')return
+  if(el.matches('#modes button')){
+   playSfx('nav')
+   setTimeout(()=>{
+    const map={skills:'skillsView',learn:'school',dex:'dexView',counter:'counterView',hunt:'huntView'}
+    const pane=document.getElementById(map[el.dataset.view]||'')
+    if(pane)animOnce(pane,'yk-pane-in')
+   },10)
+   return
+  }
+  if(el.matches('article button[data-id]')){
+   setTimeout(()=>{
+    const on=el.getAttribute('aria-pressed')==='true'
+    playSfx(on?'star':'unstar')
+    if(on){animOnce(el,'yk-star-pop');sparkles(el,7,['#ffdc53','#ffe680','#fffdf6','#44c4e4'])}
+   },0)
+   return
+  }
+  if(el.matches('button.gt,article .learn')){playSfx('open');return}
+  if(el.matches('#lessons summary,.hero summary,details summary')){
+   const d=el.closest('details');playSfx(d&&d.open?'close':'open');return
+  }
+  if(el.matches('#ykDnX,#ykDnOk,#ykIgX,#ykIgOk,#tpClose,#tpOk,#ykStay')){playSfx('close');return}
+  if(el.id==='ykDonateBtn'){sparkles(el,6,['#ff6b8b','#ffdc53','#fffdf6']);playSfx('open');return}
+  if(el.id==='ykDnCopy'||el.id==='ykAccount'||el.id==='ykInstallBtn'||el.id==='ykAiLink'){playSfx('open');return}
+  if(el.matches('#tabs button,#topics button,.tools button,.pane button,#hitRows button,#dismissAll,#nextHits,#suggest button')){playSfx('tap')}
+ },true)
 
  // Direct link to standalone YakHub AI app (shared Google login & chats!)
  const aiLink=document.createElement('a')
@@ -944,9 +1119,9 @@ html[data-theme="dark"] #ykStay{color:#0f222e}
  }
  const loadDonate=()=>fetch(API_BASE+'/api/widget/config',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const d=j&&((j.config&&j.config.donate)||j.donate);if(d)applyDonate(d)}).catch(()=>{})
  loadDonate()
- document.getElementById('ykDnX').onclick=()=>dnDlg.close()
- document.getElementById('ykDnOk').onclick=()=>dnDlg.close()
- dnDlg.onclick=e=>{if(e.target===dnDlg)dnDlg.close()}
+ document.getElementById('ykDnX').onclick=()=>smoothClose(dnDlg)
+ document.getElementById('ykDnOk').onclick=()=>smoothClose(dnDlg)
+ dnDlg.onclick=e=>{if(e.target===dnDlg){playSfx('close');smoothClose(dnDlg)}}
  dnBtn.onclick=()=>{loadDonate();dnCopy.classList.remove('ok');dnCopy.textContent='کپی آدرس ولت';dnDlg.showModal()}
  dnCopy.onclick=async()=>{
   if(!currentWallet)return
@@ -956,6 +1131,7 @@ html[data-theme="dark"] #ykStay{color:#0f222e}
    try{const ta=document.createElement('textarea');ta.value=currentWallet;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;pointer-events:none';document.body.append(ta);ta.select();copied=document.execCommand('copy');ta.remove()}catch{}
   }
   if(copied){
+   playSfx('success');sparkles(dnCopy,8,['#4ade80','#ffdc53','#67d4f0'])
    dnCopy.classList.add('ok');dnCopy.textContent='کپی شد!'
    clearTimeout(copyTimer);copyTimer=setTimeout(()=>{dnCopy.classList.remove('ok');dnCopy.textContent='کپی آدرس ولت'},2200)
   }else{
@@ -970,9 +1146,9 @@ html[data-theme="dark"] #ykStay{color:#0f222e}
  actions.append(btn)
  const dlg=document.getElementById('ykInstallGuide')
  const igText=document.getElementById('ykIgText')
- document.getElementById('ykIgX').onclick=()=>dlg.close()
- document.getElementById('ykIgOk').onclick=()=>dlg.close()
- dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+ document.getElementById('ykIgX').onclick=()=>smoothClose(dlg)
+ document.getElementById('ykIgOk').onclick=()=>smoothClose(dlg)
+ dlg.onclick=e=>{if(e.target===dlg){playSfx('close');smoothClose(dlg)}}
  let deferredPrompt=null
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;btn.hidden=false})
  window.addEventListener('appinstalled',()=>{ping('app_installed');deferredPrompt=null;btn.hidden=true;if(dlg.open)dlg.close()})
