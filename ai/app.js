@@ -64,10 +64,15 @@
       case 'success': tone(523, 523, 0.09, 0.032, 'triangle'); tone(659, 659, 0.09, 0.032, 'triangle', 0.065); tone(784, 784, 0.16, 0.035, 'sine', 0.13); break;
     }
   }
+  const SVG_MOON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SVG_SUN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const SVG_VOL_ON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  const SVG_VOL_OFF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
   function applySfx(on, persist = true) {
     const btn = document.getElementById('btnSfx');
     if (btn) {
-      btn.textContent = on ? '🔊' : '🔇';
+      btn.innerHTML = on ? SVG_VOL_ON : SVG_VOL_OFF;
       btn.title = on ? 'قطع افکت صوتی' : 'فعال کردن افکت صوتی';
       btn.setAttribute('aria-pressed', String(on));
     }
@@ -136,7 +141,7 @@
     if (meta) meta.setAttribute('content', dark ? '#08161f' : '#123746');
     const btn = document.getElementById('btnTheme');
     if (btn) {
-      btn.textContent = dark ? '☀️' : '🌙';
+      btn.innerHTML = dark ? SVG_SUN : SVG_MOON;
       btn.title = dark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک';
       btn.setAttribute('aria-pressed', String(dark));
     }

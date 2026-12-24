@@ -707,9 +707,11 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
 #ykInstallGuide .igStep{background:#eaf8fc;border:1.5px solid #2b8fae;border-radius:12px;padding:8px 11px;margin-top:8px;font-size:13px}
 #ykInstallGuide .igClose{width:100%;margin-top:12px;background:#ffdc53;color:#142337;border:2px solid #142337;border-radius:12px;padding:7px 10px;min-height:38px;box-shadow:0 2px 0 #142337;font-size:14px}
 #ykThemeBtn,#ykSfxBtn{display:inline-flex;align-items:center;justify-content:center;background:#fffdf6;border:2px solid #142337;color:#142337;font:bold 15px Tahoma,Arial,sans-serif;padding:0;width:38px;height:38px;min-height:38px;border-radius:24px;box-shadow:0 3px #142337;cursor:pointer;line-height:1}
-#ykThemeBtn:hover,#ykSfxBtn:hover{background:#ffdc53}
-@media(max-width:840px){#ykHdrActions{top:6px;right:10px;gap:5px}#ykThemeBtn,#ykSfxBtn{width:34px;height:34px;min-height:34px;font-size:14px}#ykAiLink{min-height:34px;padding:4px 9px;font-size:12px}#ykAiLink .aiFull{display:none}#ykAiLink .aiShort{display:inline}#ykInstallBtn{min-height:34px;font-size:12px;padding:4px 10px}#ykDonateBtn{min-height:34px;min-width:36px;padding:4px 9px}#ykDonateBtn .dnLbl{display:none}}
-@media(max-width:410px){#ykHdrActions{gap:3px;right:7px}#ykThemeBtn,#ykSfxBtn{width:30px;height:30px;min-height:30px;font-size:13px}#ykAiLink{min-height:30px;padding:3px 6px;font-size:11px}#ykDonateBtn{min-height:30px;min-width:30px;padding:3px 5px}#ykDonateBtn svg{width:15px;height:15px}#ykInstallBtn{min-height:30px;padding:3px 6px;font-size:10.5px;gap:2px}#ykInstallBtn svg{width:13px;height:13px}#ykAccount{left:7px;padding:3px 8px;font-size:10.5px;max-width:106px;min-height:30px}}
+#ykThemeBtn svg,#ykSfxBtn svg{width:18px;height:18px;display:block;position:static}
+#ykThemeBtn:hover,#ykSfxBtn:hover{background:#ffdc53;color:#142337}
+@media(max-width:1100px){header{height:184px}header h1{padding-top:52px}#ykHdrActions{top:7px;right:12px}#ykAccount{top:7px;left:12px}}
+@media(max-width:840px){#ykHdrActions{top:6px;right:10px;gap:5px}#ykThemeBtn,#ykSfxBtn{width:34px;height:34px;min-height:34px}#ykThemeBtn svg,#ykSfxBtn svg{width:16px;height:16px}#ykAiLink{min-height:34px;padding:4px 9px;font-size:12px}#ykAiLink .aiFull{display:none}#ykAiLink .aiShort{display:inline}#ykInstallBtn{min-height:34px;font-size:12px;padding:4px 10px}#ykDonateBtn{min-height:34px;min-width:36px;padding:4px 9px}#ykDonateBtn .dnLbl{display:none}}
+@media(max-width:410px){#ykHdrActions{gap:3px;right:7px}#ykThemeBtn,#ykSfxBtn{width:30px;height:30px;min-height:30px}#ykThemeBtn svg,#ykSfxBtn svg{width:15px;height:15px}#ykAiLink{min-height:30px;padding:3px 6px;font-size:11px}#ykDonateBtn{min-height:30px;min-width:30px;padding:3px 5px}#ykDonateBtn svg{width:15px;height:15px}#ykInstallBtn{min-height:30px;padding:3px 6px;font-size:10.5px;gap:2px}#ykInstallBtn svg{width:13px;height:13px}#ykAccount{left:7px;padding:3px 8px;font-size:10.5px;max-width:106px;min-height:30px}}
 @media(max-width:345px){#ykInstallBtn span{display:none}#ykInstallBtn{width:30px;padding:0;justify-content:center}}
 
 /* ===== Cozy Motion, Living Sky, Tactile Springs & Sparkle Effects ===== */
@@ -1005,11 +1007,17 @@ html[data-theme="dark"] #ykStay{color:#0f222e}
   setTimeout(()=>{d.classList.remove('yk-closing');if(d.open)d.close()},170)
  }
 
+ // Crisp currentColor SVG icons (consistent contrast in light/dark/hover across all OSes)
+ const SVG_MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+ const SVG_SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+ const SVG_VOL_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'
+ const SVG_VOL_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+
  // Sound toggle button (synced with /ai/)
  const sfxBtn=document.createElement('button')
  sfxBtn.type='button';sfxBtn.id='ykSfxBtn';sfxBtn.setAttribute('aria-label','قطع یا وصل افکت صوتی')
  const applySfx=(on,persist)=>{
-  sfxBtn.textContent=on?'🔊':'🔇'
+  sfxBtn.innerHTML=on?SVG_VOL_ON:SVG_VOL_OFF
   sfxBtn.title=on?'قطع افکت صوتی':'فعال کردن افکت صوتی'
   sfxBtn.setAttribute('aria-pressed',String(on))
   if(persist){try{localStorage.setItem(LS_SFX,on?'on':'off')}catch{}}
@@ -1029,7 +1037,7 @@ html[data-theme="dark"] #ykStay{color:#0f222e}
   else document.documentElement.removeAttribute('data-theme')
   const meta=document.getElementById('metaTheme')
   if(meta)meta.setAttribute('content',dark?'#08161f':'#153948')
-  themeBtn.textContent=dark?'☀️':'🌙'
+  themeBtn.innerHTML=dark?SVG_SUN:SVG_MOON
   themeBtn.title=dark?'تغییر به حالت روشن':'تغییر به حالت تاریک'
   themeBtn.setAttribute('aria-pressed',String(dark))
   if(persist){try{localStorage.setItem(LS_THEME,dark?'dark':'light')}catch{}}
