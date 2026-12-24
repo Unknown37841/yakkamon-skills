@@ -2,11 +2,32 @@
   'use strict';
 
   const API_BASE = 'https://ai.pirooz.kdns.fr';
-  // Exact same localStorage keys as widget.js -> 100% shared login & chats on yakhub.zz.cd
+  // Exact same localStorage keys as widget.js -> 100% shared login, chats & theme on yakhub.zz.cd
   const LS_TOKEN = 'ykm_ai_user_token';
   const LS_GUEST = 'ykm_ai_guest_id';
   const LS_CONV = 'ykm_ai_active_conv';
+  const LS_THEME = 'ykm_theme';
   const ALLOWED_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+
+  function getTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+  function applyTheme(mode, persist = true) {
+    const dark = mode === 'dark';
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    const meta = document.getElementById('metaTheme');
+    if (meta) meta.setAttribute('content', dark ? '#08161f' : '#123746');
+    const btn = document.getElementById('btnTheme');
+    if (btn) {
+      btn.textContent = dark ? '☀️' : '🌙';
+      btn.title = dark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک';
+      btn.setAttribute('aria-pressed', String(dark));
+    }
+    if (persist) {
+      try { localStorage.setItem(LS_THEME, dark ? 'dark' : 'light'); } catch {}
+    }
+  }
 
   const state = {
     config: null,
@@ -267,7 +288,7 @@
     const cards = meta.msgs.map((m, i) => {
       const isUser = m.role === 'user';
       const srcs = (m.sources || []).length
-        ? `<div class="srcs"><strong>منابع:</strong>${m.sources.map((s) => `<a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer">↗ ${escHtml(s.title || s.url)}</a>`).join('')}</div>`
+        ? `<div class="srcs"><strong>منابع:</strong>${m.sources.map((s) => `<a href="${escHtml(safeUrl(s.url) || '#')}" target="_blank" rel="noopener noreferrer">↗ ${escHtml(s.title || s.url)}</a>`).join('')}</div>`
         : '';
       return `<article class="msg ${isUser ? 'user' : 'bot'}">
         <div class="meta"><span>#${i + 1} • ${escHtml(isUser ? 'پرسش کاربر' : meta.assistantName)}</span><span>${escHtml(m.createdAt ? formatTehranTime(m.createdAt) : '')}</span></div>
@@ -448,6 +469,7 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
   }
 
   async function openConversation(id) {
+    if (state.sending) return showToast('لطفاً صبر کن پاسخ فعلی کامل شود.');
     const qs = !state.user && state.guestId ? `?guestId=${encodeURIComponent(state.guestId)}` : '';
     const res = await apiFetch(`/api/conversations/${encodeURIComponent(id)}/messages${qs}`);
     if (res.ok && res.data?.ok) {
@@ -536,7 +558,7 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     const stepsEl = document.getElementById('progSteps');
     if (lbl && active) lbl.textContent = active.label;
     if (stepsEl) {
-      stepsEl.innerHTML = state.progressSteps.map((s) => `<div class="prog-step ${s.state}"><span class="prog-dot">${s.state === 'done' ? '✓' : ''}</span><span>${escHtml(s.label)}</span></div>`).join('');
+      stepsEl.innerHTML = state.progressSteps.map((s) => `<div class="prog-step ${escHtml(s.state)}"><span class="prog-dot">${s.state === 'done' ? '✓' : ''}</span><span>${escHtml(s.label)}</span></div>`).join('');
     }
   }
 
@@ -1044,6 +1066,7 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
   }
 
   function newChat() {
+    if (state.sending) return showToast('لطفاً صبر کن پاسخ فعلی کامل شود.');
     state.conversationId = '';
     state.messages = [];
     state.pendingImages = [];
@@ -1060,6 +1083,8 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     $('sbBackdrop').onclick = closeSidebar;
     $('btnNewChat').onclick = newChat;
     $('btnTopNew').onclick = newChat;
+    $('btnTheme').onclick = () => applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    applyTheme(getTheme(), false);
 
     document.querySelectorAll('[data-sb-tab]').forEach((b) => {
       b.onclick = async () => {
@@ -1184,8 +1209,12 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     $('btnInstallApp').onclick = triggerInstall;
     $('btnTopInstall').onclick = triggerInstall;
 
-    // Live cross-tab sync when user signs in/out or switches chat on yakhub.zz.cd/
+    // Live cross-tab sync when user signs in/out or toggles dark mode on yakhub.zz.cd/
     window.addEventListener('storage', async (e) => {
+      if (e.key === LS_THEME) {
+        applyTheme(e.newValue === 'dark' ? 'dark' : 'light', false);
+        return;
+      }
       if (e.key === LS_TOKEN) {
         state.token = localStorage.getItem(LS_TOKEN) || '';
         const res = await apiFetch('/api/widget/config');

@@ -1,4 +1,8 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#153948"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="YakHub"><link rel="manifest" href="manifest.webmanifest?v=2"><link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2"><title>YakHub | راهنمای فارسی یاکامون و ابزارهای بازی</title>
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#153948" id="metaTheme"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="YakHub"><link rel="manifest" href="manifest.webmanifest?v=2"><link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2"><title>YakHub | راهنمای فارسی یاکامون و ابزارهای بازی</title>
+<script>
+if(location.protocol==='http:'&&location.hostname==='yakhub.zz.cd'){location.replace('https://'+location.host+location.pathname+location.search+location.hash)}
+try{var _t=localStorage.getItem('ykm_theme');if(!_t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)_t='dark';if(_t==='dark'){document.documentElement.setAttribute('data-theme','dark');var _m=document.getElementById('metaTheme');if(_m)_m.setAttribute('content','#08161f')}}catch(e){}
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#18323c;background:#123746;font:15px Tahoma,Arial,sans-serif;min-height:100vh}body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#ffffff09 1.5px,transparent 2px) 0 0/19px 19px,linear-gradient(#164958,#102a3a)}
 header{height:166px;background:linear-gradient(#5bc9e6,#b6f1e8);position:relative;text-align:center;overflow:hidden;border-bottom:5px solid #142738}
@@ -699,9 +703,143 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
 #ykInstallGuide .igBody{padding:14px 16px 16px;background:#fffdf6;font-size:14px;line-height:1.9}
 #ykInstallGuide .igTop{display:flex;align-items:center;gap:11px;margin-bottom:10px}
 #ykInstallGuide .igTop img{width:52px;height:52px;border-radius:13px;border:2px solid #142337;flex:none}
+#ykInstallGuide .igSub{font-size:12px;color:#476478}
 #ykInstallGuide .igStep{background:#eaf8fc;border:1.5px solid #2b8fae;border-radius:12px;padding:8px 11px;margin-top:8px;font-size:13px}
 #ykInstallGuide .igClose{width:100%;margin-top:12px;background:#ffdc53;color:#142337;border:2px solid #142337;border-radius:12px;padding:7px 10px;min-height:38px;box-shadow:0 2px 0 #142337;font-size:14px}
-@media(max-width:840px){#ykHdrActions{top:6px;right:10px;gap:5px}#ykAiLink{min-height:34px;padding:4px 9px;font-size:12px}#ykAiLink .aiFull{display:none}#ykAiLink .aiShort{display:inline}#ykInstallBtn{min-height:34px;font-size:12px;padding:4px 10px}#ykDonateBtn{min-height:34px;min-width:36px;padding:4px 9px}#ykDonateBtn .dnLbl{display:none}}
+#ykThemeBtn{display:inline-flex;align-items:center;justify-content:center;background:#fffdf6;border:2px solid #142337;color:#142337;font:bold 15px Tahoma,Arial,sans-serif;padding:0;width:38px;height:38px;min-height:38px;border-radius:24px;box-shadow:0 3px #142337;cursor:pointer;line-height:1}
+#ykThemeBtn:hover{background:#ffdc53}
+@media(max-width:840px){#ykHdrActions{top:6px;right:10px;gap:5px}#ykThemeBtn{width:34px;height:34px;min-height:34px;font-size:14px}#ykAiLink{min-height:34px;padding:4px 9px;font-size:12px}#ykAiLink .aiFull{display:none}#ykAiLink .aiShort{display:inline}#ykInstallBtn{min-height:34px;font-size:12px;padding:4px 10px}#ykDonateBtn{min-height:34px;min-width:36px;padding:4px 9px}#ykDonateBtn .dnLbl{display:none}}
+@media(max-width:400px){#ykHdrActions{gap:4px;right:8px}#ykThemeBtn{width:32px;height:32px;min-height:32px;font-size:13px}#ykAiLink{min-height:32px;padding:3px 7px;font-size:11px}#ykDonateBtn{min-height:32px;min-width:32px;padding:3px 6px}#ykInstallBtn{min-height:32px;padding:3px 7px;font-size:11px;gap:3px}#ykAccount{left:8px;padding:4px 8px;font-size:11px;max-width:124px;min-height:32px}}
+
+/* ===== Midnight-Ocean Dark Mode (synced via localStorage ykm_theme) ===== */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{color:#ecf5f9;background:#08161f}
+html[data-theme="dark"] body:before{background:radial-gradient(rgba(68,196,228,.08) 1.5px,transparent 2px) 0 0/21px 21px,linear-gradient(#091b27,#050e14)}
+html[data-theme="dark"] header{background:linear-gradient(#0a2130,#134052 72%,#1a515d);border-bottom-color:#27485c}
+html[data-theme="dark"] header svg{filter:brightness(.58) saturate(.82) contrast(1.06)}
+html[data-theme="dark"] h1{-webkit-text-stroke:6px #07131d;filter:drop-shadow(0 4px #040c12)}
+html[data-theme="dark"] header strong{background:#091924;color:#ecf5f9;border:1.5px solid #2b546a}
+html[data-theme="dark"] main{background:#0f222e;border-color:#27485c;box-shadow:0 6px #040c12}
+html[data-theme="dark"] #universal{background:#0b1c26}
+html[data-theme="dark"] #universal label{background:#132a38;border:1.5px solid #2b546a;color:#ecf5f9}
+html[data-theme="dark"] #everywhere{background:#132a38;color:#ecf5f9}
+html[data-theme="dark"] #everywhere::placeholder{color:#88aabd}
+html[data-theme="dark"] #allPanel{background:#132a38;color:#ecf5f9;border:1px solid #27485c}
+html[data-theme="dark"] #hitRows button{background:#183546;color:#ecf5f9;border:1px solid #2a5168;box-shadow:none}
+html[data-theme="dark"] #hitRows button:hover{background:#1e4359}
+html[data-theme="dark"] #hitRows small{color:#67d4f0}
+html[data-theme="dark"] #dismissAll,html[data-theme="dark"] #nextHits{background:#ffdc53;color:#0f222e}
+html[data-theme="dark"] #modes{background:#0a1922;border-bottom:2px solid #234357}
+html[data-theme="dark"] #modes button{color:#cfe6f0}
+html[data-theme="dark"] #modes [aria-pressed=true]{background:#ffdc53;color:#0f222e;box-shadow:0 3px #a87b16}
+html[data-theme="dark"] nav,html[data-theme="dark"] #school .bar{background:#143b4d;box-shadow:0 3px #0a1f2a}
+html[data-theme="dark"] .search{background:#0f222e;border-color:#2c566d;color:#ecf5f9}
+html[data-theme="dark"] .search svg{stroke:#98b9c9}
+html[data-theme="dark"] .search input{color:#ecf5f9}
+html[data-theme="dark"] .search input::placeholder{color:#88aabd}
+html[data-theme="dark"] button{background:#183546;color:#ecf5f9;box-shadow:0 3px #040c12}
+html[data-theme="dark"] button[aria-pressed=true]{background:#ffdc53;color:#0f222e;box-shadow:0 3px #a87b16}
+html[data-theme="dark"] button:focus-visible,html[data-theme="dark"] select:focus-visible,html[data-theme="dark"] input:focus-visible{outline-color:#ffdc53}
+html[data-theme="dark"] .tools select,html[data-theme="dark"] .tools button{background:#132a38;border-color:#2b546a;color:#ecf5f9}
+html[data-theme="dark"] .tools button[aria-pressed=true]{background:#ffdc53;border-color:#a87b16;color:#0f222e}
+html[data-theme="dark"] .tools a,html[data-theme="dark"] summary,html[data-theme="dark"] a,html[data-theme="dark"] #school a,html[data-theme="dark"] .footnote a{color:#67d4f0}
+html[data-theme="dark"] details,html[data-theme="dark"] #counter,html[data-theme="dark"] #school footer,html[data-theme="dark"] .pane .note,html[data-theme="dark"] .footnote{color:#a9cad8}
+html[data-theme="dark"] .footnote{border-top-color:#27485c}
+html[data-theme="dark"] article{background:#132a38;background:linear-gradient(115deg,color-mix(in srgb,var(--b) 18%,#132a38),#0f222e 75%);border-color:color-mix(in srgb,var(--b) 70%,#2b546a);box-shadow:0 3px 0 #040c12}
+html[data-theme="dark"] h2,html[data-theme="dark"] .pane h2,html[data-theme="dark"] .pane h3{color:#ecf5f9}
+html[data-theme="dark"] article p,html[data-theme="dark"] article aside,html[data-theme="dark"] footer{color:#cfe3ed}
+html[data-theme="dark"] article aside{border-top-color:#2c5268}
+html[data-theme="dark"] article button{background:transparent;color:#7fa1b3;box-shadow:none}
+html[data-theme="dark"] article button[aria-pressed=true]{background:transparent;color:#ffdc53;text-shadow:0 1px 2px #000}
+html[data-theme="dark"] article .learn{background:#184256;border-color:#357a99;color:#e0f4fc;box-shadow:0 2px #040c12}
+html[data-theme="dark"] article svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+html[data-theme="dark"] #topics button{background:#132a38;border:1px solid #2b546a;color:#cfe6f0;box-shadow:none}
+html[data-theme="dark"] #topics button[aria-pressed=true]{background:#ffdc53;border-color:#a87b16;color:#0f222e}
+html[data-theme="dark"] #lessons details{background:#132a38;border-color:#27485c;border-top-color:var(--edge);color:#dceef6;box-shadow:0 3px #040c12}
+html[data-theme="dark"] #lessons summary:after{color:#67d4f0}
+html[data-theme="dark"] #lessons bdi{color:#ffdc53}
+html[data-theme="dark"] #lessons small{background:#183546;background:color-mix(in srgb,var(--edge) 22%,#132a38);color:#ecf5f9}
+html[data-theme="dark"] #lessons .answer{border-top-color:#2c5268}
+html[data-theme="dark"] #lessons aside{background:#183546;background:color-mix(in srgb,var(--edge) 16%,#0f222e);color:#dceef6}
+html[data-theme="dark"] #lessons .cost div{background:#0f222e;border:1px solid #27485c}
+html[data-theme="dark"] #lessons .cost b{color:#67d4f0}
+html[data-theme="dark"] .row label{color:#a9cad8}
+html[data-theme="dark"] .row select,html[data-theme="dark"] .row input{background:#132a38;border-color:#2d556c;color:#ecf5f9}
+html[data-theme="dark"] .row input:focus,html[data-theme="dark"] .row select:focus{outline-color:#44c4e4}
+html[data-theme="dark"] .pane button,html[data-theme="dark"] #lessons button{background:#183546;border-color:#2d556c;color:#d6edf7}
+html[data-theme="dark"] .pane button:hover{background:#21495f}
+html[data-theme="dark"] .pane .cta{background:#ffdc53;border-color:#b58618;color:#0f222e}
+html[data-theme="dark"] .box,html[data-theme="dark"] .hero{background:#132a38;border-color:#27485c;color:#dceef6;box-shadow:0 3px #040c12}
+html[data-theme="dark"] .hero summary{color:#ecf5f9}
+html[data-theme="dark"] .hero summary:after{color:#67d4f0}
+html[data-theme="dark"] .hero small,html[data-theme="dark"] .hero .place{color:#9ec0d0}
+html[data-theme="dark"] .pill{background:#1a3a4c;color:#ecf5f9}
+html[data-theme="dark"] .pos{background:#123c2a;color:#86efac}
+html[data-theme="dark"] .neg{background:#471e1e;color:#fca5a5}
+html[data-theme="dark"] .hint{background:#13384a;color:#dceef6}
+html[data-theme="dark"] #duel div{background:#0f222e;border:1px solid #27485c}
+html[data-theme="dark"] #suggest{background:#0b1c26}
+html[data-theme="dark"] #suggest button{background:#132a38;border-color:#27485c;color:#ecf5f9}
+html[data-theme="dark"] #suggest span{color:#98b9c9}
+html[data-theme="dark"] .verdict{--accent:#4ade80;--bg:#103023;color:#e6f9ef}
+html[data-theme="dark"] .verdict.v1{--accent:#67d4f0;--bg:#123244;color:#e0f4fc}
+html[data-theme="dark"] .verdict.v2{--accent:#fb923c;--bg:#352014;color:#ffedd5}
+html[data-theme="dark"] .verdict strong{color:#0b1c26}
+html[data-theme="dark"] .verdict details{border-top-color:#355d6e;color:#cfe3ed}
+html[data-theme="dark"] #school #lessons details[open],html[data-theme="dark"] .hero[open]{box-shadow:0 4px 16px rgba(0,0,0,.45)}
+html[data-theme="dark"] dialog,html[data-theme="dark"] #ykDonateDlg,html[data-theme="dark"] #ykInstallGuide,html[data-theme="dark"] #termPop{background:#0f222e;border-color:#2d556c;color:#ecf5f9;box-shadow:0 8px 0 #040c12,0 20px 50px rgba(0,0,0,.65)}
+html[data-theme="dark"] dialog::backdrop,html[data-theme="dark"] #termPop::backdrop{background:rgba(2,9,14,.82)}
+html[data-theme="dark"] dialog form{background:#15455a;color:#fff}
+html[data-theme="dark"] dialog form button{background:#ffdc53;color:#0f222e}
+html[data-theme="dark"] #bodyInfo h3{color:#67d4f0}
+html[data-theme="dark"] #bodyInfo p{background:#0b1c26;color:#dceef6}
+html[data-theme="dark"] #bodyInfo .tip{background:#2d2611;border-right-color:#ffdc53;color:#fef3c7}
+html[data-theme="dark"] #bodyInfo small{color:#98b9c9}
+html[data-theme="dark"] #bodyInfo button{background:#ffdc53;color:#0f222e}
+html[data-theme="dark"] #bodyInfo .vsPlan{background:#11332f;border-right-color:#2dd4bf;color:#e6fffa}
+html[data-theme="dark"] #bodyInfo .vsPlan bdi,html[data-theme="dark"] #bodyInfo .vsPlan summary{color:#5eead4}
+html[data-theme="dark"] #bodyInfo .vsPlan details{background:#0f222e;color:#dceef6}
+html[data-theme="dark"] #bodyInfo .vsPlan details div{border-top-color:#234f4a}
+html[data-theme="dark"] body button.gt,html[data-theme="dark"] article button.gt,html[data-theme="dark"] #bodyInfo button.gt,html[data-theme="dark"] .pane button.gt,html[data-theme="dark"] #lessons button.gt,html[data-theme="dark"] .hero button.gt{border-bottom-color:#67d4f0}
+html[data-theme="dark"] body button.gt:hover,html[data-theme="dark"] body button.gt:focus-visible,html[data-theme="dark"] article button.gt:hover,html[data-theme="dark"] #bodyInfo button.gt:hover,html[data-theme="dark"] .pane button.gt:hover,html[data-theme="dark"] #lessons button.gt:hover{background:#194357}
+html[data-theme="dark"] #termPop .tpHead{background:linear-gradient(135deg,#15455a,#0e2d3d);border-bottom-color:#2d556c}
+html[data-theme="dark"] #termPop .tpHead button{background:#183546;color:#ecf5f9;border-color:#2d556c;box-shadow:0 2px 0 #040c12}
+html[data-theme="dark"] #termPop .tpBody{background:#0f222e;color:#ecf5f9}
+html[data-theme="dark"] #termPop .tpEn{background:#13384a;border-color:#357a99;color:#bae6fd}
+html[data-theme="dark"] #termPop .tpEx{background:#2b2511;border-color:#8c6d1f;color:#fef3c7}
+html[data-theme="dark"] #termPop .tpActions button{background:#ffdc53;color:#0f222e;border-color:#08161f;box-shadow:0 2px 0 #040c12}
+html[data-theme="dark"] #termPop .tpActions button.sec{background:#183546;color:#ecf5f9;border-color:#2d556c}
+html[data-theme="dark"] #ykLiveUpdates{background:#2a2411;border-color:#8c6d1f;box-shadow:0 3px 0 #040c12}
+html[data-theme="dark"] #ykLiveUpdates .luHead{color:#ffdc53}
+html[data-theme="dark"] #ykLiveUpdates .luHead button{background:#183546;color:#ecf5f9;border-color:#2d556c}
+html[data-theme="dark"] #ykLiveUpdates .luItem{border-top-color:#5a4818;color:#fef3c7}
+html[data-theme="dark"] #ykLiveUpdates .luMeta{color:#d6c68f}
+html[data-theme="dark"] #ykLiveUpdates a{color:#7dd3fc}
+html[data-theme="dark"] .ykUpdBadge{background:#ffdc53;color:#0f222e;border-color:#08161f}
+html[data-theme="dark"] #ykAccount{background:#0f222e;color:#ecf5f9;border-color:#2d556c;box-shadow:0 3px #040c12}
+html[data-theme="dark"] #ykAccount:hover{background:#ffdc53;color:#0f222e}
+html[data-theme="dark"] #ykThemeBtn{background:#0f222e;color:#ffdc53;border-color:#2d556c;box-shadow:0 3px #040c12}
+html[data-theme="dark"] #ykThemeBtn:hover{background:#183d50}
+html[data-theme="dark"] #ykInstallBtn{background:#ffdc53;color:#0f222e;border-color:#08161f;box-shadow:0 3px #040c12}
+html[data-theme="dark"] #ykAiLink{background:linear-gradient(135deg,#15455a,#0b2330);border-color:#44c4e4;color:#ffdc53;box-shadow:0 3px #040c12}
+html[data-theme="dark"] #ykDonateBtn{background:#3a1826;border-color:#8f3250;color:#ffc2d1;box-shadow:0 3px #040c12}
+html[data-theme="dark"] #ykDonateDlg .dnHead{background:linear-gradient(135deg,#b83058,#7d1d3b);border-bottom-color:#2d556c}
+html[data-theme="dark"] #ykDonateDlg .dnHead button,html[data-theme="dark"] #ykInstallGuide .igHead button{background:#183546;color:#ecf5f9;border-color:#2d556c;box-shadow:0 2px 0 #040c12}
+html[data-theme="dark"] #ykDonateDlg .dnBody,html[data-theme="dark"] #ykInstallGuide .igBody{background:#0f222e;color:#ecf5f9}
+html[data-theme="dark"] #ykDonateDlg .dnText{color:#dceef6}
+html[data-theme="dark"] #ykDonateDlg .dnNets{background:#3a1826;border-color:#8f3250;color:#ffc2d1}
+html[data-theme="dark"] #ykDonateDlg .dnWalletBox{background:#132a38;border-color:#2d556c}
+html[data-theme="dark"] #ykDonateDlg .dnAddr{background:#08161f;border-color:#2c556c;color:#7dd3fc}
+html[data-theme="dark"] #ykDonateDlg .dnCopy,html[data-theme="dark"] #ykInstallGuide .igClose{background:#ffdc53;color:#0f222e;border-color:#08161f;box-shadow:0 2px 0 #040c12}
+html[data-theme="dark"] #ykDonateDlg .dnCopy.ok{background:#14532d;color:#bbf7d0;border-color:#22c55e}
+html[data-theme="dark"] #ykDonateDlg .dnEmpty{background:#2b2511;border-color:#8c6d1f;color:#fde68a}
+html[data-theme="dark"] #ykDonateDlg .dnNote{color:#98b9c9}
+html[data-theme="dark"] #ykDonateDlg .dnSep{border-top-color:#27485c}
+html[data-theme="dark"] #ykDonateDlg .dnContact{border-color:#08161f;box-shadow:0 3px #040c12}
+html[data-theme="dark"] #ykInstallGuide .igHead{background:linear-gradient(135deg,#15455a,#0e2d3d);border-bottom-color:#2d556c}
+html[data-theme="dark"] #ykInstallGuide .igSub{color:#98b9c9}
+html[data-theme="dark"] #ykInstallGuide .igStep{background:#132a38;border-color:#2d7390;color:#e2f2f8}
+html[data-theme="dark"] #ykStay{color:#0f222e}
 </style>
 <dialog id="ykDonateDlg" dir="rtl" aria-labelledby="ykDnTitle">
  <div class="dnHead"><strong id="ykDnTitle"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>حمایت از سایت و ارتباط با سازنده</span></strong><button type="button" id="ykDnX" aria-label="بستن">✕</button></div>
@@ -722,7 +860,7 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
 <dialog id="ykInstallGuide" dir="rtl" aria-labelledby="ykIgTitle">
  <div class="igHead"><strong id="ykIgTitle">نصب اپلیکیشن راهنمای یاکامون</strong><button type="button" id="ykIgX" aria-label="بستن">✕</button></div>
  <div class="igBody">
-  <div class="igTop"><img src="icons/icon-192.png?v=2" alt="YakHub"><div><strong>روی صفحه اصلی گوشی یا دسکتاپ</strong><div style="font-size:12px;color:#476478">سریع‌تر باز می‌شه، تمام‌صفحه است و بدون نیاز به تایپ آدرس همیشه دم دستته.</div></div></div>
+  <div class="igTop"><img src="icons/icon-192.png?v=2" alt="YakHub"><div><strong>روی صفحه اصلی گوشی یا دسکتاپ</strong><div class="igSub">سریع‌تر باز می‌شه، تمام‌صفحه است و بدون نیاز به تایپ آدرس همیشه دم دستته.</div></div></div>
   <div id="ykIgText"></div>
   <button type="button" class="igClose" id="ykIgOk">متوجه شدم</button>
  </div>
@@ -741,6 +879,28 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
  const actions=document.createElement('div')
  actions.id='ykHdrActions'
  hdr.append(actions)
+
+ // Theme toggle (synced via localStorage ykm_theme with /ai/ and chat widget)
+ const LS_THEME='ykm_theme'
+ const themeBtn=document.createElement('button')
+ themeBtn.type='button';themeBtn.id='ykThemeBtn';themeBtn.setAttribute('aria-label','تغییر حالت تاریک و روشن')
+ const getTheme=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'
+ const applyTheme=(mode,persist)=>{
+  const dark=mode==='dark'
+  if(dark)document.documentElement.setAttribute('data-theme','dark')
+  else document.documentElement.removeAttribute('data-theme')
+  const meta=document.getElementById('metaTheme')
+  if(meta)meta.setAttribute('content',dark?'#08161f':'#153948')
+  themeBtn.textContent=dark?'☀️':'🌙'
+  themeBtn.title=dark?'تغییر به حالت روشن':'تغییر به حالت تاریک'
+  themeBtn.setAttribute('aria-pressed',String(dark))
+  if(persist){try{localStorage.setItem(LS_THEME,dark?'dark':'light')}catch{}}
+  try{window.dispatchEvent(new CustomEvent('ykm-theme-change',{detail:{theme:dark?'dark':'light'}}))}catch{}
+ }
+ themeBtn.onclick=()=>applyTheme(getTheme()==='dark'?'light':'dark',true)
+ applyTheme(getTheme(),false)
+ window.addEventListener('storage',e=>{if(e.key===LS_THEME)applyTheme(e.newValue==='dark'?'dark':'light',false)})
+ actions.append(themeBtn)
 
  // Direct link to standalone YakHub AI app (shared Google login & chats!)
  const aiLink=document.createElement('a')
