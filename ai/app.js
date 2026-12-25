@@ -1429,6 +1429,14 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
     ensureGuestId();
     bindEvents();
     ping(null);
+    let incomingQ = '';
+    try {
+      const sp = new URLSearchParams(location.search);
+      incomingQ = (sp.get('q') || '').trim().slice(0, 1400);
+      if (incomingQ && history.replaceState) {
+        history.replaceState(null, '', location.pathname + location.hash);
+      }
+    } catch {}
     if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {}); });
     }
@@ -1439,10 +1447,30 @@ footer{padding:12px;border-top:1.5px dashed #cbd5e1;text-align:center;font-size:
       state.quota = res.data.quota;
       if (state.config?.donate) applyDonate(state.config.donate);
       await loadConversations();
-      if (state.conversationId) await openConversation(state.conversationId);
+      if (incomingQ) {
+        state.conversationId = '';
+        state.messages = [];
+      } else if (state.conversationId) {
+        await openConversation(state.conversationId);
+      }
       if (state.user) await loadMemories();
     }
     renderAll();
+    if (incomingQ) {
+      const inp = $('chatInput');
+      const sendBtn = $('btnSend');
+      if (inp) {
+        inp.value = incomingQ;
+        autoGrowInput();
+        inp.focus();
+        if (sendBtn) {
+          sendBtn.classList.add('yk-send-ready');
+          const clearReady = () => { sendBtn.classList.remove('yk-send-ready'); };
+          sendBtn.addEventListener('click', clearReady, { once: true });
+          inp.addEventListener('input', () => { if (!inp.value.trim()) clearReady(); });
+        }
+      }
+    }
     ping('chat_open');
   }
 

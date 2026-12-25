@@ -208,6 +208,7 @@ html body button.gt:hover,html body button.gt:focus-visible,article button.gt:ho
       <div class="nd-box-lbl">🖼️ محتوای تصویر پیوست‌شده</div>
       <div id="ndImgText" class="nd-text" dir="rtl"></div>
     </div>
+    <div class="nd-ai-row"><a id="ndAskAi" class="ask-ai-cta" href="./ai/">✨ بحث درباره این آپدیت با دستیار</a></div>
     <div id="ndSourcesBox" class="nd-sources" hidden>
       <div class="nd-box-lbl">🔗 منابع و لینک اصلی</div>
       <div id="ndSources" class="nd-src-links"></div>
@@ -269,6 +270,7 @@ function counterPlay(id){
  })
  return '<div class="vsPlan">'+plan+'<details><summary>این اسکیل‌ها چی کار می‌کنن؟</summary>'+[...options.values()].map(a=>'<div><bdi dir="ltr">'+a[0]+'</bdi> · '+a[2]+'</div>').join('')+'</details><small>از بین حرکت‌های بازِ تیمت انتخاب کن. این‌ها پیشنهادن و برد قطعی نیست.</small></div>'
 }
+function aiAskUrl(q){return './ai/?q='+encodeURIComponent(String(q||'').replace(/\s+/g,' ').trim().slice(0,950))}
 function guide(a){
 let [n,e,p,r,t,f,s,id]=a,parts=help[n].split('|'),social=n==='Chipper'
 let blocks=[['چی کار می‌کنه؟',social?parts[0]:p],...(social?[['چطور فعالش کنم؟',parts[1]],['مثال توی مزرعه',parts[2]]]:[[f?'توی بتل چطور ازش استفاده کنم؟':'توی فارم چه فرقی می‌کنه؟',parts[0]]])]
@@ -294,7 +296,8 @@ add(/speed|سرعت/i,'سرعت بیشتر یعنی کار در زمان کمت�
 add(/chance|شانس|احتمال/i,'شانس 25% یعنی تقریباً از هر 4 بار یک بار ممکنه بگیره — ولی تضمینی نیست. ممکنه چند بار پشت هم بگیره یا اصلاً نگیره.')
 if(!terms.length)terms.push('توی Squad برو بخش Farmers و بعد Skills. اگه اسکیلی زیر Still to learn باشه، یعنی هنوز قفله و کار نمی‌کنه؛ عدد کنارش می‌گه توی چه لولی باز می‌شه.')
 }
-return '<p lang="en">'+e+'</p>'+blocks.map(([title,body],i)=>'<h3>'+title+'</h3><div class="'+(i===blocks.length-1?'tip':'')+'">'+body+'</div>').join('')+decision(a)+terms.filter(v=>!blocks.some(b=>b[1].includes(pitText))&&!v.includes('در Jobs')).slice(0,1).map(x=>'<small>'+x+'</small>').join('')+'<button type="button" onclick="this.closest(\'dialog\').close()">متوجه شدم</button>'
+const skillPrompt='درباره اسکیل «'+n+'» ('+(f?'فایتر':'فارمر')+'، کمیابی '+r+(f&&t?'، نوع '+types[t]:'')+') با توضیح «'+p+'» بیشتر و خیلی ساده توضیح بده؛ بگو توی چه شرایطی و کنار چه ترکیبی بیشترین ارزش رو داره و چه نقطه‌ضعف‌هایی داره.'
+return '<p lang="en">'+e+'</p>'+blocks.map(([title,body],i)=>'<h3>'+title+'</h3><div class="'+(i===blocks.length-1?'tip':'')+'">'+body+'</div>').join('')+decision(a)+terms.filter(v=>!blocks.some(b=>b[1].includes(pitText))&&!v.includes('در Jobs')).slice(0,1).map(x=>'<small>'+x+'</small>').join('')+'<div class="ask-ai-row"><a class="ask-ai-cta" href="'+aiAskUrl(skillPrompt)+'">✨ پرسیدن از دستیار درباره این اسکیل</a><button type="button" onclick="this.closest(\'dialog\').close()">متوجه شدم</button></div>'
 }
 function render(){
 let words=q.value.trim().split(/\s+/).map(norm).filter(Boolean);
@@ -356,7 +359,7 @@ let rows=species.map(([id,n,t,r,time,roles,where,ss],i)=>{
 let j=ix(t),farm=ss.filter(k=>!skill(k)[5]),fight=ss.filter(k=>skill(k)[5]),spot=where.startsWith('خارج')?where:where.split(' · ')[0],pick=skill(picks[i])
 if(($('dexType').value&&$('dexType').value!==t)||($('dexRare').value&&$('dexRare').value!==r)||!words.every(w=>norm([id,n,faNames[i],t,types[t],farsi[j],time,roles,where,ss,r,job[t]||'',n==='Araknit'?'عنکبوت':n==='Orodoron'?'اورودو':n==='Pudge'?'پادج':n==='Arok'?'لاک پشت':''].join(' ')).includes(w)))return ''
 return '<details '+(norm($('findHero').value)===norm(n)?'open ':'')+'class="hero" style="--tone:#'+tones[j]+'"><summary><div class="title"><bdi dir="ltr">'+marks[j]+' '+n+'</bdi><small dir="ltr">#'+id+'</small></div>'+tag(farsi[j]+' · '+t)+tag(r)+'<span class="place">'+faNames[i]+' · '+(spot===where&&where.startsWith('خارج')?spot:time+' · <bdi>'+spot+'</bdi>')+'</span></summary><div class="content"><b>نقش‌های احتمالی</b><p dir="ltr">'+roles.join(' / ')+'</p><p>'+roleTips[roles[0]]+' این پیشنهاد برای مدل '+roles[0]+' هست. مدل خودت رو توی Overview ببین.</p><b>ضربهٔ قوی می‌خوره از</b><div>'+chips(elements.filter(k=>hit(k,t)>1),'neg')+'</div><b>با حرکت '+farsi[j]+' قوی می‌زنه به</b><div>'+chips(elements.filter(k=>hit(t,k)>1),'pos')+'</div><p>برای فارم • '+(job[t]||'از روی Jobs و اسکیل‌های کاری انتخاب کن')+'</p>'+(pick?'<div class="hint">پیشنهاد برای بررسی • '+(pick[5]?'بتل':'فارم')+'<br>'+moves([pick[0]])+' '+pick[2]+'</div>':'')+
-(fight.length?'<b>حرکت‌های مخصوص</b><div class="tagrow">'+moves(fight)+'</div>':'')+(farm.length?'<b>اسکیل‌های کاری مخصوص</b><div class="tagrow">'+moves(farm)+'</div>':'')+(!ss.length?'فعلاً اسکیل اختصاصی ثبت نشده.':'')+'<p class="note">این لیست فقط مال اسکیل‌های معروف این گونه‌ست؛ اسکیل‌های واقعی و ساعت اومدنش رو توی خود بازی چک کن.</p><div class="tagrow"><button data-vs="'+n+'">ضد این هیرو</button><button class="cta" data-rate="'+n+'">ارزیابی این هیرو</button></div></div></details>'
+(fight.length?'<b>حرکت‌های مخصوص</b><div class="tagrow">'+moves(fight)+'</div>':'')+(farm.length?'<b>اسکیل‌های کاری مخصوص</b><div class="tagrow">'+moves(farm)+'</div>':'')+(!ss.length?'فعلاً اسکیل اختصاصی ثبت نشده.':'')+'<p class="note">این لیست فقط مال اسکیل‌های معروف این گونه‌ست؛ اسکیل‌های واقعی و ساعت اومدنش رو توی خود بازی چک کن.</p><div class="tagrow"><button data-vs="'+n+'">ضد این هیرو</button><button class="cta" data-rate="'+n+'">ارزیابی این هیرو</button><a class="ask-ai-cta ask-ai-sm" href="'+aiAskUrl('درباره هیروی «'+n+'» ('+faNames[i]+'، نوع '+farsi[j]+'، کمیابی '+r+'، نقش‌های احتمالی: '+roles.join(' / ')+') تحلیل کامل و ساده بده: نقاط قوت و ضعفش، بهترین نقش و اسکیل‌هاش و اینکه ارزش سرمایه‌گذاری داره یا نه.')+'">✨ تحلیل با دستیار</a></div></div></details>'
 }).filter(Boolean)
 $('dexCount').textContent=num(rows.length)+' گونه'
 $('heroes').innerHTML=rows.join('')||'پیدا نشد. فیلترها رو پاک کن و دوباره بگرد.'
@@ -409,7 +412,8 @@ if(locked||protect)next='تا وقتی از ارزش و کاربردش مطمئ�
 if(re)why.push(fits.length?'توی متن این اسکیل‌ها به موضوع «'+goal+'» اشاره شده. هدف و شرط دقیق رو باز کن • '+fits.join('، '):'هم‌خوانی مستقیمی با «'+goal+'» پیدا نشد. اثر عمومی یا ترکیبی هنوز ممکنه کمک کنه.')
 if(future.length)why.push('هنوز فعال نیست • '+future.join('، '))
 if(!read)why.push('بررسی اسکیل‌ها کامل نشده.')
-$('assessment').innerHTML='<h3>'+res+'</h3><p>'+next+'</p><ul>'+why.map(s=>'<li>'+s+'</li>').join('')+'</ul>'+all.map(n=>'<div class="hint">'+moves([n])+' '+labels[reviews[n][0]]+'<br>نگه دار اگه '+reviews[n][1]+'</div>').join('')+'<p class="note">این نتیجه بر اساس چیزهایی که خودت وارد کردی ساخته شده. حتماً روی کارت ببین اسکیل به یارت کمک می‌کنه یا به دشمن (مثلاً Heal enemy جون دشمن رو پر می‌کنه!). این ابزار فقط راهنماست و چیزی توی بازی تغییر نمی‌ده.</p>'+route('Charm','قانون چارم و حذف')
+const _evPrompt='لطفاً درباره این یاکامون نظر نهایی و ساده بده که نگهش دارم یا نه: '+(who?who[1]+' ('+who[2]+'، '+who[3]+')':'گونه نامشخص')+' | نقش: '+(fighter?'فایتر':'فارمر')+(g?' | گرید: '+g:'')+' | هدف: '+goal+(all.length?' | اسکیل‌ها: '+all.join('، '):'')+' | نظر اولیه ابزار سایت: '+res+' — '+next;
+$('assessment').innerHTML='<h3>'+res+'</h3><p>'+next+'</p><ul>'+why.map(s=>'<li>'+s+'</li>').join('')+'</ul>'+all.map(n=>'<div class="hint">'+moves([n])+' '+labels[reviews[n][0]]+'<br>نگه دار اگه '+reviews[n][1]+'</div>').join('')+'<p class="note">این نتیجه بر اساس چیزهایی که خودت وارد کردی ساخته شده. حتماً روی کارت ببین اسکیل به یارت کمک می‌کنه یا به دشمن (مثلاً Heal enemy جون دشمن رو پر می‌کنه!). این ابزار فقط راهنماست و چیزی توی بازی تغییر نمی‌ده.</p><div class="ask-ai-row assess-ai-row"><a class="ask-ai-cta" href="'+aiAskUrl(_evPrompt)+'">✨ نظر نهایی دستیار درباره این یاکامون</a>'+route('Charm','قانون چارم و حذف')+'</div>'
 }
 function syncHunt(){
 $('chosen').innerHTML='<div class="tagrow">'+[...chosen].map(([n,t])=>'<button data-drop="'+skill(n)[7]+'">× '+n+' · '+(t==='now'?'فعال':'قفل')+'</button>').join('')+'</div>';suggest();assess()
@@ -707,8 +711,9 @@ body:has(dialog[open]) #yakkamon-ai-widget-host{display:none}
  }
  sync(null)
  const script=document.createElement('script')
- script.src='https://ai.pirooz.kdns.fr/widget.js?v=1.1.3'
+ script.src='https://ai.pirooz.kdns.fr/widget.js?v=1.1.4'
  script.dataset.apiBase='https://ai.pirooz.kdns.fr'
+ script.dataset.hideLauncher='1'
  script.onerror=()=>{failed=true}
  script.onload=()=>{
  api=window.YakkamonAI
@@ -1064,6 +1069,17 @@ html[data-theme="dark"] .nc-media,html[data-theme="dark"] .nd-media-item{border-
 .nd-box-lbl{font-size:12.5px;font-weight:bold;color:#1b495c;margin-bottom:7px}
 .nd-text{font-size:14.5px;line-height:1.9;color:#1d3645;white-space:pre-line;overflow-wrap:anywhere}
 .nd-text a{color:#0b6fa4;text-decoration:underline;direction:ltr;unicode-bidi:embed}
+.nd-ai-row{margin:10px 0 12px}
+.ask-ai-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+#bodyInfo .ask-ai-row button{margin:0;flex:0 1 auto}
+.assess-ai-row{justify-content:flex-start;margin-top:12px}
+.ask-ai-cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;background:linear-gradient(135deg,#123c50,#1c6b86);color:#ffdc53;border:2px solid #142337;border-radius:16px;padding:9px 16px;min-height:42px;font:bold 13.5px Tahoma,Arial,sans-serif;box-shadow:0 3px 0 #142337;transition:transform .2s var(--yk-spring),box-shadow .18s var(--yk-ease),filter .16s ease;cursor:pointer;text-align:center}
+.ask-ai-cta:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 5px 0 #142337}
+.ask-ai-cta:active{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 #142337}
+.ask-ai-sm{padding:6px 12px;min-height:36px;font-size:12.5px;border-radius:12px}
+.nd-ai-row .ask-ai-cta{width:100%}
+html[data-theme="dark"] .ask-ai-cta{background:linear-gradient(135deg,#15455a,#0b2330);border-color:#44c4e4;color:#ffdc53;box-shadow:0 3px 0 #040c12}
+html[data-theme="dark"] .ask-ai-cta:hover{box-shadow:0 5px 0 #040c12}
 .nd-sources{border-top:1.5px dashed #bfd4dc;padding-top:12px;margin-top:4px}
 .nd-src-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
 .nd-src-links a{display:inline-flex;align-items:center;gap:6px;background:#e8f6fb;border:1.5px solid #42a5c4;color:#0e4f68;text-decoration:none;font-size:12.5px;font-weight:bold;padding:6px 12px;border-radius:12px;transition:transform .16s var(--yk-spring),background-color .16s ease}
@@ -1261,7 +1277,7 @@ html[data-theme="dark"] #ndCounter{color:#98b9c9}
 
  // Global delegated cozy SFX + micro-sparkles + smooth pane transition
  document.addEventListener('click',e=>{
-  const el=e.target.closest('button,summary,#ykAiLink')
+  const el=e.target.closest('button,summary,#ykAiLink,.ask-ai-cta')
   if(!el||el.id==='ykThemeBtn'||el.id==='ykSfxBtn')return
   if(el.matches('#modes button,#heroSubTabs button')){
    playSfx('nav')
@@ -1289,7 +1305,7 @@ html[data-theme="dark"] #ndCounter{color:#98b9c9}
   if(el.matches('.news-card')){playSfx('open');return}
   if(el.matches('.news-pill,#newsUnreadOnly,#newsReset,#newsRefresh,#ndPrev,#ndNext')){playSfx('tap');return}
   if(el.id==='ykDonateBtn'){sparkles(el,6,['#ff6b8b','#ffdc53','#fffdf6']);playSfx('open');return}
-  if(el.id==='ykDnCopy'||el.id==='ykAccount'||el.id==='ykInstallBtn'||el.id==='ykAiLink'){playSfx('open');return}
+  if(el.id==='ykDnCopy'||el.id==='ykAccount'||el.id==='ykInstallBtn'||el.id==='ykAiLink'||el.classList.contains('ask-ai-cta')){playSfx('open');return}
   if(el.matches('#tabs button,#topics button,.tools button,.pane button,#hitRows button,#dismissAll,#nextHits,#suggest button')){playSfx('tap')}
  },true)
 
@@ -1552,6 +1568,11 @@ html[data-theme="dark"] #ndCounter{color:#98b9c9}
   if(it.persianSummary){faBox.hidden=false;el('ndFaText').innerHTML=fmtRich(it.persianSummary)}else{faBox.hidden=true}
   if(it.body){bodyBox.hidden=false;el('ndBodyText').innerHTML=fmtRich(it.body)}else{bodyBox.hidden=true}
   if(it.imageNote){imgBox.hidden=false;el('ndImgText').innerHTML=fmtRich(it.imageNote)}else{imgBox.hidden=true}
+  const ndAsk=el('ndAskAi')
+  if(ndAsk){
+   const excerpt=String(it.persianSummary||it.body||'').replace(/\s+/g,' ').trim().slice(0,420)
+   ndAsk.href='./ai/?q='+encodeURIComponent('درباره این خبر/آپدیت رسمی یاکامون («'+it.title+'» - '+(it.jalaliDate||it.date)+' از '+it.sourceShort+') با من بحث کن و خیلی ساده بگو این تغییر چه اثری روی استراتژی، منابع یا تصمیم‌های بازیکنا داره:\n'+excerpt)
+  }
   const srcs=(it.sources||[]).filter(s=>safeUrl(s.url))
   if(srcs.length){
    srcBox.hidden=false
