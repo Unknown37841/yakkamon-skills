@@ -997,7 +997,7 @@ html[data-theme="dark"] #ykStay{color:#0f222e}
 .news-card.read{opacity:.86}
 .news-card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;width:100%}
 .nc-src{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-weight:bold;background:color-mix(in srgb,var(--nacc) 15%,#fff);color:color-mix(in srgb,var(--nacc) 78%,#0b1c26);border:1px solid color-mix(in srgb,var(--nacc) 45%,transparent)}
-.nc-date{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;font-weight:bold;color:#4b6978;direction:ltr}
+.nc-date{font-family:Tahoma,Arial,sans-serif;font-size:11.5px;font-weight:bold;color:#4b6978;direction:rtl}
 .nc-feat{background:#fff3c4;color:#8a5a00;border:1px solid #e5b73b;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:bold}
 .nc-new{margin-inline-start:auto;display:inline-flex;align-items:center;gap:4px;background:#fee2e2;color:#b91c1c;border:1px solid #f87171;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:bold}
 .nc-new::before{content:'';width:6px;height:6px;border-radius:50%;background:#ef4444}
@@ -1016,7 +1016,7 @@ html[data-theme="dark"] #ykStay{color:#0f222e}
 .nd-head[data-src="official"]{--nacc:#d97706}
 .nd-head-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
 .nd-src{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:bold}
-.nd-date{font-family:ui-monospace,Consolas,monospace;font-size:12px;opacity:.95}
+.nd-date{font-family:Tahoma,Arial,sans-serif;font-size:12px;opacity:.95;direction:rtl}
 .nd-feat{background:#ffdc53;color:#142337;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:bold}
 #ndClose{background:#fff;color:#142337;border:2px solid #142337;border-radius:11px;min-height:32px;padding:3px 11px;font-size:13px;box-shadow:0 2px 0 #142337;flex-shrink:0}
 .nd-body{padding:18px 20px;overflow-y:auto;overscroll-behavior:contain;flex:1;line-height:1.9}
@@ -1251,7 +1251,7 @@ html[data-theme="dark"] #ndCounter{color:#98b9c9}
   if(el.matches('#ykDnX,#ykDnOk,#ykIgX,#ykIgOk,#tpClose,#tpOk,#ykStay,#ndClose')){playSfx('close');return}
   if(el.id==='newsMarkAll'){playSfx('success');sparkles(el,8,['#4ade80','#ffdc53','#67d4f0']);return}
   if(el.matches('.news-card')){playSfx('open');return}
-  if(el.matches('.news-pill,#newsUnreadOnly,#newsReset,#newsRefresh,#ndPrev,#ndNext,#ykLuGoNews')){playSfx('tap');return}
+  if(el.matches('.news-pill,#newsUnreadOnly,#newsReset,#newsRefresh,#ndPrev,#ndNext')){playSfx('tap');return}
   if(el.id==='ykDonateBtn'){sparkles(el,6,['#ff6b8b','#ffdc53','#fffdf6']);playSfx('open');return}
   if(el.id==='ykDnCopy'||el.id==='ykAccount'||el.id==='ykInstallBtn'||el.id==='ykAiLink'){playSfx('open');return}
   if(el.matches('#tabs button,#topics button,.tools button,.pane button,#hitRows button,#dismissAll,#nextHits,#suggest button')){playSfx('tap')}
@@ -1381,8 +1381,10 @@ html[data-theme="dark"] #ndCounter{color:#98b9c9}
   if(markAll)markAll.hidden=unread===0
   const meta=el('newsMetaLine')
   if(meta&&allItems.length){
-   const dates=allItems.map(x=>x.date).sort()
-   meta.innerHTML=allItems.length+' خبر رسمی از <bdi dir="ltr">'+esc(dates[0])+'</bdi> تا <bdi dir="ltr">'+esc(dates[dates.length-1])+'</bdi> • '+(unread>0?(unread+' خوانده‌نشده'):'همه را خوانده‌ای ✓')
+   const sorted=[...allItems].sort((a,b)=>a.date.localeCompare(b.date))
+   const firstJ=sorted[0].jalaliDate||sorted[0].date
+   const lastJ=sorted[sorted.length-1].jalaliDate||sorted[sorted.length-1].date
+   meta.innerHTML=allItems.length+' خبر رسمی از '+esc(firstJ)+' تا '+esc(lastJ)+' • '+(unread>0?(unread+' خوانده‌نشده'):'همه را خوانده‌ای ✓')
   }
  }
  const buildPills=()=>{
@@ -1401,7 +1403,7 @@ html[data-theme="dark"] #ndCounter{color:#98b9c9}
    if(unreadOnly&&readSet.has(it.id))return false
    if(dateVal&&it.date!==dateVal)return false
    if(q){
-    const hay=(it.title+' '+it.summary+' '+it.persianSummary+' '+it.body+' '+it.imageNote+' '+it.sourceLabel).toLowerCase()
+    const hay=(it.title+' '+it.summary+' '+it.persianSummary+' '+it.body+' '+it.imageNote+' '+it.sourceLabel+' '+(it.jalaliFull||'')+' '+it.date).toLowerCase()
     if(!hay.includes(q))return false
    }
    return true
@@ -1442,7 +1444,7 @@ html[data-theme="dark"] #ndCounter{color:#98b9c9}
    return '<button type="button" class="news-card '+(unread?'unread':'read')+'" data-src="'+esc(it.sourceType)+'" data-nidx="'+idx+'">'+
     '<div class="news-card-top">'+
       '<span class="nc-src">'+srcIcon(it.sourceType)+' '+esc(it.sourceShort||it.sourceLabel)+'</span>'+
-      '<span class="nc-date" dir="ltr">'+esc(it.date)+'</span>'+
+      '<span class="nc-date" dir="rtl" title="'+esc(it.date)+'">'+esc(it.jalaliFull||it.jalaliDate||it.date)+'</span>'+
       (it.isFeatured?'<span class="nc-feat">★ مهم</span>':'')+
       (unread?'<span class="nc-new">جدید</span>':'')+
     '</div>'+
@@ -1467,7 +1469,8 @@ html[data-theme="dark"] #ndCounter{color:#98b9c9}
   if(!readSet.has(it.id)){readSet.add(it.id);saveRead();renderNews()}
   el('ndHead').dataset.src=it.sourceType
   el('ndSrc').textContent=srcIcon(it.sourceType)+' '+it.sourceLabel
-  el('ndDate').textContent=it.date
+  el('ndDate').setAttribute('dir','rtl')
+  el('ndDate').textContent=(it.jalaliFull?it.jalaliFull+(it.tehranTime?' (تهران)':'')+' • ':'')+it.date
   el('ndFeat').hidden=!it.isFeatured
   el('ndTitle').textContent=it.title
   const faBox=el('ndFaBox'),bodyBox=el('ndBodyBox'),imgBox=el('ndImgBox'),srcBox=el('ndSourcesBox')
