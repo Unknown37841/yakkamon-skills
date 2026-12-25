@@ -4,7 +4,7 @@ if(location.protocol==='http:'&&location.hostname==='yakhub.zz.cd'){location.rep
 try{var _t=localStorage.getItem('ykm_theme');if(!_t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)_t='dark';if(_t==='dark'){document.documentElement.setAttribute('data-theme','dark');var _m=document.getElementById('metaTheme');if(_m)_m.setAttribute('content','#08161f')}}catch(e){}
 </script>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#18323c;background:#123746;font:15px Tahoma,Arial,sans-serif;min-height:100vh}body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#ffffff09 1.5px,transparent 2px) 0 0/19px 19px,linear-gradient(#164958,#102a3a)}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;color:#18323c;background:#123746;font:15px Tahoma,Arial,sans-serif;min-height:100vh}body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#ffffff09 1.5px,transparent 2px) 0 0/19px 19px,linear-gradient(#164958,#102a3a)}
 header{height:166px;background:linear-gradient(#5bc9e6,#b6f1e8);position:relative;text-align:center;overflow:hidden;border-bottom:5px solid #142738}
 header svg{bottom:0;right:0;width:100%;height:100%;position:absolute}
 h1{position:relative;margin:0;padding:16px 0 2px;letter-spacing:-2px;color:#ffdc53;font:1000 clamp(32px,6vw,52px)/1.2 'Arial Black',Arial,sans-serif;-webkit-text-stroke:6px #142337;paint-order:stroke fill;filter:drop-shadow(0 4px #142337)}header strong{position:relative;display:inline-block;background:#142b40;color:white;padding:5px 20px 7px;border-radius:20px;margin-top:8px;font-size:16px}
@@ -124,7 +124,7 @@ html body button.gt:hover,html body button.gt:focus-visible,article button.gt:ho
 <label>🔍 <input id="everywhere" type="search" aria-label="جست‌وجو در کل سایت" placeholder="جست‌وجو در کل سایت • مثلاً تانک یا Tank" autocomplete="off" dir="auto"><button id="dismissAll" hidden>بستن</button></label>
 <div id="allPanel" hidden><small id="hitCount" role="status"></small><div id="hitRows"></div><button id="nextHits" hidden>نتایج بیشتر</button></div>
 </div><div id="modes" aria-label="بخش‌های راهنما">
-<button data-view="skills">⭐<span>اسکیل‌ها</span></button><button data-view="learn">📖<span>آموزش</span></button><button data-view="dex">🐾<span>هیروها</span></button><button data-view="counter">⚔️<span>ضد هیرو</span></button><button data-view="hunt">🔎<span>ارزیابی</span></button><button data-view="news" id="ykNewsTab">📰<span>اخبار</span><em id="ykNewsBadge" class="yk-news-badge" hidden>0</em></button>
+<button data-view="skills">⭐<span>اسکیل‌ها</span></button><button data-view="learn">📖<span>آموزش</span></button><button data-view="dex">🐾<span>هیروها</span></button><button data-view="news" id="ykNewsTab">📰<span>اخبار</span><em id="ykNewsBadge" class="yk-news-badge" hidden>0</em></button>
 </div>
 <div id="ykLiveUpdates" hidden></div>
 <div id="newsView" class="pane" hidden>
@@ -151,6 +151,11 @@ html body button.gt:hover,html body button.gt:focus-visible,article button.gt:ho
   <div class="news-pills" id="newsPills"></div>
   <div id="newsStatus" class="news-status" hidden></div>
   <div class="news-grid" id="newsList"></div>
+</div>
+<div id="heroSubTabs" class="hero-subtabs" role="tablist" aria-label="بخش‌های هیروها و ابزارها" hidden>
+  <button type="button" data-view="dex">🐾 لیست هیروها</button>
+  <button type="button" data-view="counter">⚔️ ضد هیرو</button>
+  <button type="button" data-view="hunt">🔎 ارزیابی</button>
 </div>
 <div id="dexView" class="pane" hidden>
 <div class="topline"><h2>لیست هیروها</h2><small id="dexCount"></small></div>
@@ -417,10 +422,13 @@ $('cleanHunt').onclick=()=>clearHunt()
 for(let id of ['grade','purpose','unique','duplicate','invested','allRead'])$(id).onchange=assess
 setRole()
 const views={skills:'skillsView',learn:'school',dex:'dexView',counter:'counterView',hunt:'huntView',news:'newsView'}
+const heroSubGroup=['dex','counter','hunt']
 function page(){
 let mode=location.hash.slice(1);if(!Object.hasOwn(views,mode))mode='skills'
+const inHeroGroup=heroSubGroup.includes(mode)
 for(let [k,v] of Object.entries(views))$(v).hidden=k!==mode
-for(let b of $('modes').children)b.setAttribute('aria-pressed',String(b.dataset.view===mode))
+for(let b of $('modes').children)b.setAttribute('aria-pressed',String(b.dataset.view===(inHeroGroup?'dex':mode)))
+const sub=$('heroSubTabs');if(sub){sub.hidden=!inHeroGroup;for(let b of sub.children)b.setAttribute('aria-pressed',String(b.dataset.view===mode))}
 if(mode==='learn')category(cat)
 if(mode==='dex')dex()
 if(mode==='news'&&window.__ykRenderNews)window.__ykRenderNews()
@@ -788,8 +796,8 @@ header strong{animation:ykBadgeFloat 4.2s ease-in-out infinite}
 /* Tactile spring buttons + hover sheen sweep on golden CTAs */
 button,#ykAiLink,.dnContact{position:relative;overflow:hidden;transition:transform .2s var(--yk-spring),box-shadow .18s var(--yk-ease),background-color .2s var(--yk-ease),border-color .2s var(--yk-ease),filter .16s ease,color .2s ease}
 button.gt,#lessons summary,.hero summary,details summary{overflow:visible}
-#ykInstallBtn::after,#ykDonateDlg .dnCopy::after,#ykInstallGuide .igClose::after,.pane .cta::after,#modes button[aria-pressed=true]::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 22%,rgba(255,255,255,.45) 48%,transparent 72%);transform:translateX(130%);pointer-events:none;transition:transform .55s var(--yk-ease)}
-#ykInstallBtn:hover::after,#ykDonateDlg .dnCopy:hover::after,#ykInstallGuide .igClose:hover::after,.pane .cta:hover::after,#modes button[aria-pressed=true]:hover::after{transform:translateX(-130%)}
+#ykInstallBtn::after,#ykDonateDlg .dnCopy::after,#ykInstallGuide .igClose::after,.pane .cta::after,#modes button[aria-pressed=true]:not(#ykNewsTab)::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 22%,rgba(255,255,255,.45) 48%,transparent 72%);transform:translateX(130%);pointer-events:none;transition:transform .55s var(--yk-ease)}
+#ykInstallBtn:hover::after,#ykDonateDlg .dnCopy:hover::after,#ykInstallGuide .igClose:hover::after,.pane .cta:hover::after,#modes button[aria-pressed=true]:not(#ykNewsTab):hover::after{transform:translateX(-130%)}
 #ykThemeBtn:hover,#ykSfxBtn:hover,#ykAiLink:hover,#ykDonateBtn:hover,#ykInstallBtn:hover,#ykAccount:hover,#modes button:hover,#tabs button:hover,#topics button:hover,.tools button:hover,.pane button:hover,article .learn:hover,#ykDonateDlg .dnCopy:hover,#ykDonateDlg .dnContact:hover,#ykInstallGuide .igClose:hover{transform:translateY(-2px)}
 button:not(.gt):active,#ykAiLink:active,.dnContact:active{transform:translateY(2px) scale(.95);box-shadow:0 1px 0 rgba(0,0,0,.32)!important}
 @keyframes ykHeartBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.25)}50%{transform:scale(.95)}75%{transform:scale(1.16)}}
@@ -958,10 +966,18 @@ html[data-theme="dark"] #ykInstallGuide .igStep{background:#132a38;border-color:
 html[data-theme="dark"] #ykStay{color:#0f222e}
 
 /* ===== News Tab, Unread Notification Badge & Reader Dialog ===== */
+#modes{overflow-x:clip;overflow-y:visible;position:relative;isolation:isolate}
 #ykNewsTab{overflow:visible!important;position:relative}
-.yk-news-badge{position:absolute;top:-6px;left:5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,#ff4d6d,#dc2626);color:#fff;font:900 11px/17px Tahoma,Arial,sans-serif;font-style:normal;border:2px solid #142337;box-shadow:0 2px 6px rgba(220,38,38,.45);display:inline-flex;align-items:center;justify-content:center;z-index:4;direction:ltr;animation:ykBadgePulse 2.4s ease-in-out infinite}
-@keyframes ykBadgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-@media(max-width:660px){#modes button{font-size:15.5px;gap:3px;padding:6px 0}#modes span{font-size:clamp(9.2px,2.55vw,12px)}.yk-news-badge{top:-5px;left:2px;min-width:17px;height:17px;font-size:9.5px;padding:0 4px;line-height:14px}}
+#ykNewsTab::after{content:none!important;display:none!important}
+.yk-news-badge{position:absolute;top:-6px;left:6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,#ff4d6d,#dc2626);color:#fff;font:900 11px/17px Tahoma,Arial,sans-serif;font-style:normal;border:2px solid #142337;box-shadow:0 2px 6px rgba(220,38,38,.45);display:inline-flex;align-items:center;justify-content:center;z-index:4;direction:ltr;animation:ykBadgePulse 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes ykBadgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.hero-subtabs{display:flex;gap:8px;padding:10px 16px;background:#dff4fa;border-bottom:2px solid #9ecbd9;flex-wrap:wrap}
+.hero-subtabs button{flex:1 1 110px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;border:2px solid #7ab5c8;border-radius:13px;padding:8px 12px;min-height:40px;font-size:13.5px;color:#123c50;box-shadow:0 2px 0 rgba(18,60,80,.18)}
+.hero-subtabs button[aria-pressed=true]{background:#142337;border-color:#142337;color:#ffdc53;box-shadow:0 3px 0 rgba(20,35,55,.35)}
+html[data-theme="dark"] .hero-subtabs{background:#0e2532;border-bottom-color:#264c61}
+html[data-theme="dark"] .hero-subtabs button{background:#153345;border-color:#2d556c;color:#d6ebf4;box-shadow:0 2px 0 #040c12}
+html[data-theme="dark"] .hero-subtabs button[aria-pressed=true]{background:#ffdc53;border-color:#08161f;color:#0f222e;box-shadow:0 3px 0 #a87b16}
+@media(max-width:660px){#modes button{font-size:16px;gap:4px;padding:7px 4px}#modes span{font-size:clamp(11px,3.1vw,13.5px)}.yk-news-badge{top:-5px;left:4px;min-width:18px;height:18px;font-size:9.5px;padding:0 4px;line-height:14px}.hero-subtabs{padding:8px 10px;gap:6px}.hero-subtabs button{flex:1 1 0;padding:7px 6px;font-size:12px;white-space:nowrap}}
 
 #newsView{padding:16px 18px 24px}
 .news-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 20px;border-radius:20px;border:3px solid #142337;background:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 2px) 0 0/18px 18px,linear-gradient(135deg,#123c50,#1c6b86 65%,#2b94b3);color:#fff;box-shadow:0 5px 0 #142337;margin-bottom:14px}
@@ -1247,7 +1263,7 @@ html[data-theme="dark"] #ndCounter{color:#98b9c9}
  document.addEventListener('click',e=>{
   const el=e.target.closest('button,summary,#ykAiLink')
   if(!el||el.id==='ykThemeBtn'||el.id==='ykSfxBtn')return
-  if(el.matches('#modes button')){
+  if(el.matches('#modes button,#heroSubTabs button')){
    playSfx('nav')
    setTimeout(()=>{
     const map={skills:'skillsView',learn:'school',dex:'dexView',counter:'counterView',hunt:'huntView',news:'newsView'}
