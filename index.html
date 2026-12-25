@@ -594,37 +594,16 @@ _bodyObs.observe($('bodyInfo'), { childList: true });
 document.querySelectorAll('#dexView > .note, #counterView > .note, #skillsView > details, #cards aside, #lessons .answer, #heroes .content, #report, #duel, #assessment').forEach(el => glossarize(el));
 
 
-// Live Auto-Update Layer: pulls verified official patch banners & text overrides directly from backend
+// Live Auto-Update Layer: keeps lessons, glossary & skills automatically synced from backend
+// (News banners moved into the dedicated #news tab with its unread notification badge.)
 (function loadLiveSiteUpdates() {
-  const escT = s => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   fetch('https://ai.pirooz.kdns.fr/api/widget/site-updates', { cache: 'no-store' })
     .then(r => r.ok ? r.json() : null)
     .then(payload => {
       if (!payload || !payload.ok) return;
-      const banners = Array.isArray(payload.banners) ? payload.banners : [];
       const overrides = Array.isArray(payload.overrides) ? payload.overrides : [];
-
-      if (banners.length) {
-        const box = $('ykLiveUpdates');
-        if (box) {
-          const seenKey = 'yk_seen_patch_' + (banners[0].id || '');
-          if (localStorage.getItem(seenKey) !== '1') {
-            box.innerHTML =
-              '<div class="luHead"><span>🆕 آخرین آپدیت‌های رسمی بازی</span><div style="display:flex;gap:6px;align-items:center"><button type="button" id="ykLuGoNews">همه اخبار ←</button><button type="button" id="ykLuHide">بستن</button></div></div>' +
-              banners.slice(0, 3).map(b =>
-                '<div class="luItem"><strong>' + escT(b.title) + '</strong> · ' + escT(b.body) +
-                '<div class="luMeta">' + escT(b.source_label || '') +
-                (b.source_url && /^https?:\/\//i.test(b.source_url) ? ' <a href="' + escT(b.source_url) + '" target="_blank" rel="noopener noreferrer">منبع</a>' : '') +
-                '</div></div>'
-              ).join('');
-            box.hidden = false;
-            const hideBtn = $('ykLuHide');
-            if (hideBtn) hideBtn.onclick = () => { box.hidden = true; try { localStorage.setItem(seenKey, '1'); } catch {} };
-            const goNewsBtn = $('ykLuGoNews');
-            if (goNewsBtn) goNewsBtn.onclick = () => { go('news'); };
-          }
-        }
-      }
+      const box = $('ykLiveUpdates');
+      if (box) { box.hidden = true; box.innerHTML = ''; }
 
       let touchedBook = false, touchedSkills = false;
       for (const ov of overrides) {
