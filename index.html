@@ -102,7 +102,7 @@ html body button.gt:hover,html body button.gt:focus-visible,article button.gt:ho
 #termPop .tpActions button.sec{background:#eaf8fc}
 
 #ykLiveUpdates{margin:10px 14px 4px;background:#fff8d6;border:3px solid #142337;border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 #14233722}
-#ykLiveUpdates .luHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:13px;font-weight:bold;color:#142337}
+#ykLiveUpdates .luHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;font-size:13px;font-weight:bold;color:#142337}
 #ykLiveUpdates .luHead button{background:#fff;border:2px solid #142337;border-radius:999px;padding:2px 10px;min-height:26px;font-size:11px;box-shadow:none}
 #ykLiveUpdates .luItem{font-size:13px;line-height:1.7;padding:5px 0;border-top:1px dashed #14233744}
 #ykLiveUpdates .luItem:first-of-type{border-top:0;padding-top:0}
@@ -988,8 +988,9 @@ html[data-theme="dark"] #ykStay{color:#0f222e}
 .news-hero h2{margin:0 0 4px;font-size:21px;color:#ffdc53;text-shadow:0 2px 0 #142337}
 .news-hero p{margin:0;font-size:13px;color:#e6f7fc;font-family:Tahoma,Arial,sans-serif;line-height:1.7}
 .news-hero-actions{display:flex;gap:8px;flex-wrap:wrap}
-.news-act-gold{background:#ffdc53;color:#142337;border:2px solid #142337;border-radius:14px;padding:7px 14px;min-height:38px;font-size:13px;box-shadow:0 3px 0 #142337}
-.news-act-btn{background:#fffdf6;color:#142337;border:2px solid #142337;border-radius:14px;padding:7px 12px;min-height:38px;font-size:13px;box-shadow:0 3px 0 #142337}
+#newsView .news-act-gold{background:#ffdc53;color:#142337;border:2px solid #142337;border-radius:14px;padding:7px 14px;min-height:38px;font-size:13px;box-shadow:0 3px 0 #142337}
+#newsView .news-act-gold:hover{background:#ffe575}
+#newsView .news-act-btn{background:#fffdf6;color:#142337;border:2px solid #142337;border-radius:14px;padding:7px 12px;min-height:38px;font-size:13px;box-shadow:0 3px 0 #142337}
 
 .news-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .news-search{display:flex;align-items:center;gap:6px;flex:1 1 220px;min-width:0;background:#fff;border:2px solid #a8c3cc;border-radius:14px;padding:0 11px;min-height:42px}
@@ -1056,15 +1057,15 @@ html[data-theme="dark"] #ykStay{color:#0f222e}
 .nd-foot button{background:#fff;border:2px solid #142337;border-radius:12px;min-height:36px;padding:5px 12px;font-size:13px;color:#142337;box-shadow:0 2px 0 #142337}
 .nd-foot button:disabled{opacity:.42;cursor:not-allowed;transform:none!important}
 #ndCounter{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:bold;color:#46697a}
-@media(max-width:600px){#newsView{padding:12px 10px 20px}.news-hero{padding:14px}.news-hero h2{font-size:18px}.nd-body{padding:14px}.nd-title{font-size:17.5px}}
+@media(max-width:600px){#newsView{padding:12px 10px 20px}.news-hero{padding:14px}.news-hero h2{font-size:18px}.news-tools select,.news-tools button{flex:1 1 130px;justify-content:center}.news-tools input[type="date"]{flex:1 1 100%;width:100%}.news-pills{gap:5px}.news-pill{padding:4px 10px;font-size:12px}.nd-body{padding:14px}.nd-title{font-size:17.5px}}
 
 /* Dark Mode for News Tab & Reader Modal */
 html[data-theme="dark"] .yk-news-badge{border-color:#08161f;box-shadow:0 2px 8px rgba(239,68,68,.55)}
 html[data-theme="dark"] .news-hero{background:radial-gradient(rgba(68,196,228,.12) 1.5px,transparent 2px) 0 0/18px 18px,linear-gradient(135deg,#0d2a38,#154b62 70%,#175973);border-color:#2d556c;box-shadow:0 5px 0 #040c12}
 html[data-theme="dark"] .news-hero h2{color:#ffdc53;text-shadow:0 2px 0 #040c12}
 html[data-theme="dark"] .news-hero p{color:#cbe6f2}
-html[data-theme="dark"] .news-act-gold{background:#ffdc53;color:#0f222e;border-color:#08161f;box-shadow:0 3px 0 #040c12}
-html[data-theme="dark"] .news-act-btn{background:#183546;color:#ecf5f9;border-color:#2d556c;box-shadow:0 3px 0 #040c12}
+html[data-theme="dark"] #newsView .news-act-gold{background:#ffdc53;color:#0f222e;border-color:#08161f;box-shadow:0 3px 0 #040c12}
+html[data-theme="dark"] #newsView .news-act-btn{background:#183546;color:#ecf5f9;border-color:#2d556c;box-shadow:0 3px 0 #040c12}
 html[data-theme="dark"] .news-search{background:#132a38;border-color:#2d556c;color:#ecf5f9}
 html[data-theme="dark"] .news-search input{color:#ecf5f9}
 html[data-theme="dark"] .news-search input::placeholder{color:#88aabd}
@@ -1402,7 +1403,7 @@ html[data-theme="dark"] #ndCounter{color:#98b9c9}
   const meta=el('newsMetaLine')
   if(meta&&allItems.length){
    const dates=allItems.map(x=>x.date).sort()
-   meta.textContent=allItems.length+' خبر رسمی از '+dates[0]+' تا '+dates[dates.length-1]+' • '+(unread>0?(unread+' خوانده‌نشده'):'همه را خوانده‌ای ✓')
+   meta.innerHTML=allItems.length+' خبر رسمی از <bdi dir="ltr">'+esc(dates[0])+'</bdi> تا <bdi dir="ltr">'+esc(dates[dates.length-1])+'</bdi> • '+(unread>0?(unread+' خوانده‌نشده'):'همه را خوانده‌ای ✓')
   }
  }
  const buildPills=()=>{
