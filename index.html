@@ -189,15 +189,15 @@ html body button.gt:hover,html body button.gt:focus-visible,article button.gt:ho
     <button type="button" id="ndClose" aria-label="بستن خبر">بستن ×</button>
   </div>
   <div class="nd-body">
-    <h2 id="ndTitle" class="nd-title" dir="auto"></h2>
+    <h2 id="ndTitle" class="nd-title" dir="rtl"></h2>
     <div id="ndMediaBox" class="nd-media" hidden></div>
     <div id="ndFaBox" class="nd-box nd-fa" hidden>
       <div class="nd-box-lbl">✨ خلاصه و توضیح فارسی</div>
       <div id="ndFaText" class="nd-text" dir="rtl"></div>
     </div>
     <div id="ndBodyBox" class="nd-box nd-full" hidden>
-      <div class="nd-box-lbl">📄 متن کامل خبر / جزئیات رسمی</div>
-      <div id="ndBodyText" class="nd-text" dir="auto"></div>
+      <div class="nd-box-lbl">📄 متن کامل خبر</div>
+      <div id="ndBodyText" class="nd-text" dir="rtl"></div>
     </div>
     <div id="ndImgBox" class="nd-box nd-img" hidden>
       <div class="nd-box-lbl">🖼️ محتوای تصویر پیوست‌شده</div>
@@ -1461,7 +1461,6 @@ html[data-theme="dark"] #ndCounter{color:#98b9c9}
    const hasVideo=media.some(m=>m.kind==='video'||m.kind==='gif')
    const hasImg=media.some(m=>m.kind==='image')
    const tags=[]
-   if(it.persianSummary)tags.push('فارسی')
    if(hasVideo)tags.push('ویدیو')
    else if(hasImg||it.imageNote)tags.push('تصویر')
    if(it.sources?.length)tags.push(it.sources.length+' منبع')
@@ -1484,8 +1483,8 @@ html[data-theme="dark"] #ndCounter{color:#98b9c9}
       (unread?'<span class="nc-new">جدید</span>':'')+
     '</div>'+
     thumbHtml+
-    '<h3 class="nc-title" dir="auto">'+esc(it.title)+'</h3>'+
-    '<p class="nc-sum" dir="auto">'+esc(it.summary||'')+'</p>'+
+    '<h3 class="nc-title" dir="rtl">'+esc(it.title)+'</h3>'+
+    '<p class="nc-sum" dir="rtl">'+esc(it.summary||'')+'</p>'+
     '<div class="nc-foot"><span>خواندن متن کامل ←</span><span class="nc-tags">'+esc(tags.join(' • '))+'</span></div>'+
    '</button>'
   }).join('')
