@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yakhub-pwa-v4';
+const CACHE_NAME = 'yakhub-pwa-v5';
 const STATIC_ASSETS = [
   './manifest.webmanifest?v=2',
   './icons/icon-192.png?v=2',
